@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Compass,
   ExternalLink,
+  FileText,
   Layers,
   Mail,
   Menu,
@@ -130,6 +131,13 @@ export default function Active4thPortal({
   const participationSubSection = secCooperation?.subSections?.[0];
   const contactsSubSection = secCooperation?.subSections?.[1];
   const infographicSrc = doc.lang.infographic || config.infographic;
+  const rawPresentationSrc = doc.lang.presentationPdf || config.presentationPdf;
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+  const presentationHref = rawPresentationSrc
+    ? rawPresentationSrc.startsWith('http')
+      ? rawPresentationSrc
+      : `${basePath}${rawPresentationSrc.startsWith('/') ? '' : '/'}${rawPresentationSrc}`
+    : null;
 
   const langHref = (code: string) =>
     code === config.defaultLang ? '/' : `/${code}/`;
@@ -376,6 +384,22 @@ export default function Active4thPortal({
                     </li>
                   ))}
                 </ul>
+                {presentationHref && (
+                  <div className="border-t border-[#E5E0D8] pt-3.5">
+                    <a
+                      href={presentationHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-2 text-sm font-medium text-[#1B4965] hover:underline"
+                    >
+                      <span className="inline-flex items-center gap-2 min-w-0">
+                        <FileText className="w-4 h-4 text-[#9A5B13] shrink-0" aria-hidden="true" />
+                        <span className="truncate">{ui.hero.presentationCta}</span>
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    </a>
+                  </div>
+                )}
               </aside>
             </div>
           </div>
@@ -889,13 +913,27 @@ export default function Active4thPortal({
                     <MarkdownText text={p} />
                   </p>
                 ))}
-                <a
-                  href="mailto:kontsevoi.serhii@edu.kpi.ua?subject=Active4th%20Partnership%20Inquiry"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#1C1917] text-[#FBF9F5] text-sm font-semibold hover:bg-[#1B4965] transition-colors whitespace-nowrap"
-                >
-                  <Mail className="w-4 h-4" aria-hidden="true" />
-                  <span>{ui.partnership.emailAction}</span>
-                </a>
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <a
+                    href="mailto:kontsevoi.serhii@edu.kpi.ua?subject=Active4th%20Partnership%20Inquiry"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#1C1917] text-[#FBF9F5] text-sm font-semibold hover:bg-[#1B4965] transition-colors whitespace-nowrap"
+                  >
+                    <Mail className="w-4 h-4" aria-hidden="true" />
+                    <span>{ui.partnership.emailAction}</span>
+                  </a>
+                  {presentationHref && (
+                    <a
+                      href={presentationHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-[#F3EFE7] border border-[#D6CEBE] text-[#1C1917] text-sm font-semibold hover:bg-[#EAE3D5] transition-colors whitespace-nowrap"
+                    >
+                      <FileText className="w-4 h-4 text-[#9A5B13]" aria-hidden="true" />
+                      <span>{ui.hero.presentationCta}</span>
+                      <ArrowUpRight className="w-4 h-4 text-[#57534E]" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
               </div>
 
               <div className="lg:col-span-7">

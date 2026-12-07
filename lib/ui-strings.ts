@@ -10,6 +10,7 @@ export interface UiLabels {
     exploreCta: string;
     portalCta: string;
     videoCta: string;
+    presentationCta: string;
     quickStats: Array<{ value: string; label: string; note: string }>;
   };
   comparison: {
@@ -60,6 +61,7 @@ const UI_DICTIONARY: Record<string, UiLabels> = {
       exploreCta: 'Оглянути проєкти',
       portalCta: 'Портал екосистеми',
       videoCta: 'Відео (EN · 20+ мов)',
+      presentationCta: 'Презентація (PDF · EN, 15 слайдів)',
       quickStats: [
         { value: '4', label: 'Проєкти екосистеми', note: 'WTiM · AI-VP-Chem · EcoSolver · SuperMAN' },
         { value: '60 / 120', label: 'Кредити ECTS', note: 'Ядро KA220-HED / подвійний диплом' },
@@ -117,6 +119,7 @@ const UI_DICTIONARY: Record<string, UiLabels> = {
       exploreCta: 'Explore Projects',
       portalCta: 'Ecosystem Portal',
       videoCta: 'Video (EN · 20+ langs)',
+      presentationCta: 'Presentation Deck (PDF, 15 slides)',
       quickStats: [
         { value: '4', label: 'Ecosystem Projects', note: 'WTiM · AI-VP-Chem · EcoSolver · SuperMAN' },
         { value: '60 / 120', label: 'ECTS Architecture', note: 'KA220-HED core / double degree' },
@@ -174,6 +177,7 @@ const UI_DICTIONARY: Record<string, UiLabels> = {
       exploreCta: 'Zobacz projekty',
       portalCta: 'Portal ekosystemu',
       videoCta: 'Wideo (EN · 20+ języków)',
+      presentationCta: 'Prezentacja (PDF · EN, 15 slajdów)',
       quickStats: [
         { value: '4', label: 'Projekty ekosystemu', note: 'WTiM · AI-VP-Chem · EcoSolver · SuperMAN' },
         { value: '60 / 120', label: 'Punkty ECTS', note: 'Rdzeń KA220-HED / podwójny dyplom' },
@@ -231,6 +235,7 @@ const UI_DICTIONARY: Record<string, UiLabels> = {
       exploreCta: 'Esplori projektojn',
       portalCta: 'Portalo de ekosistemo',
       videoCta: 'Video (EN · 20+ lingvoj)',
+      presentationCta: 'Prezento (PDF · EN, 15 lumbildoj)',
       quickStats: [
         { value: '4', label: 'Projektoj', note: 'WTiM · AI-VP-Chem · EcoSolver · SuperMAN' },
         { value: '60 / 120', label: 'ECTS-kreditoj', note: 'Kerno KA220-HED / duobla diplomo' },

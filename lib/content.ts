@@ -9,6 +9,7 @@ export interface LanguageConfig {
   name: string;
   file: string;
   infographic?: string;
+  presentationPdf?: string;
   ui?: Partial<UiLabels>;
 }
 
@@ -17,6 +18,7 @@ export interface SiteConfig {
   repositoryUrl?: string;
   heroVideoUrl?: string;
   infographic?: string;
+  presentationPdf?: string;
   languages: LanguageConfig[];
 }
 
