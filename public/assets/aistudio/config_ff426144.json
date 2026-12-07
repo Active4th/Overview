@@ -1,0 +1,29 @@
+﻿{
+  "defaultLang": "ua",
+  "languages": [
+    {
+      "code": "ua",
+      "label": "UA",
+      "name": "Українська",
+      "file": "./content/ua.md"
+    },
+    {
+      "code": "en",
+      "label": "EN",
+      "name": "English",
+      "file": "./content/en.md"
+    },
+    {
+      "code": "pl",
+      "label": "PL",
+      "name": "Polski",
+      "file": "./content/pl.md"
+    },
+    {
+      "code": "eo",
+      "label": "EO",
+      "name": "Esperanto",
+      "file": "./content/eo.md"
+    }
+  ]
+}

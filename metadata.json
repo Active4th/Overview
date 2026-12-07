@@ -1,0 +1,8 @@
+{
+  "name": "Active4th — Active Force Ecosystem",
+  "description": "International educational and research ecosystem uniting school, university, and industry via Research-Based Education (RBE = RBT + RBL) and agentic AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

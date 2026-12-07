@@ -1,0 +1,2670 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Active4th (Active Force Ecosystem) — Освітньо-наукова екосистема</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --button-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e8f0f2;
+      --tertiary: #785008;
+      --chip-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared semantic & focus tokens */
+      --positive: #2b6e52;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 4.75rem; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Pinned Top Language & Navigation Bar */
+    .pinned-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface-container-low);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-lg);
+    }
+    .pinned-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-tag {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.45rem 0.65rem;
+      border-radius: var(--rounded);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: var(--surface-container);
+      padding: 0.2rem;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    .lang-btn {
+      min-width: 44px;
+      min-height: 38px;
+      padding: 0.35rem 0.65rem;
+      border: 1px solid transparent;
+      border-radius: var(--badge-radius);
+      background: transparent;
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .lang-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .lang-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    /* Masthead / Hero */
+    .masthead {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .hero-standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-md) 0 var(--space-sm);
+      line-height: 1.38;
+      max-width: 62ch;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+
+    /* Portal Box */
+    .portal-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .portal-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .portal-url-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      flex-wrap: wrap;
+    }
+    .portal-url-text {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--secondary);
+      word-break: break-all;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--button-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.8125rem;
+    }
+    .btn.is-copied {
+      background: var(--positive);
+      color: var(--on-error);
+      border-color: var(--positive);
+    }
+
+    /* Figure Cards */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .figure-card .fig-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .figure-card .fig-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .figure-card .fig-note {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Section Headings */
+    .section-head {
+      margin-bottom: var(--space-lg);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+      max-width: 68ch;
+    }
+
+    /* Track & RBE Grid */
+    .track-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .track-step {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .track-step h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .track-step p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .pillar-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .pillar-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .pillar-card h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .pillar-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    /* Tech Stack Band */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      margin-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .aside-title {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .stack-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .stack-item strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--secondary);
+    }
+    .stack-item span {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: 0.15rem;
+    }
+
+    /* Filter Bar & Comparative Table */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-md);
+    }
+    .filter-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+    .filter-btn {
+      min-height: 40px;
+      padding: 0.35rem 0.8rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--button-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background: var(--surface-container);
+    }
+    .filter-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+    table.comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      text-align: left;
+    }
+    .comp-table thead th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      background: var(--surface-container-high);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    .comp-table tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.92rem;
+    }
+    .comp-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .comp-table tbody tr:hover {
+      background: var(--background);
+    }
+    .comp-table tbody tr.is-hidden {
+      display: none;
+    }
+    .proj-name-cell strong {
+      display: block;
+      font-family: var(--font-headline);
+      font-size: 1.08rem;
+      color: var(--on-surface);
+    }
+    .proj-name-cell em {
+      display: block;
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      color: var(--secondary);
+      margin-top: 0.15rem;
+    }
+    .table-portal-box {
+      display: grid;
+      gap: 0.4rem;
+    }
+    .table-portal-code {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--secondary);
+      word-break: break-all;
+    }
+
+    /* Ecosystem Synergy Diagram */
+    .diagram-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .diagram-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .diagram-header h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .diagram-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .diagram-svg {
+      width: 100%;
+      min-width: 640px;
+      height: auto;
+      display: block;
+    }
+
+    /* Project Detailed Profiles */
+    .projects-stack {
+      display: grid;
+      gap: var(--space-2xl);
+    }
+    .project-article {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .project-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .project-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.4rem, 1.15rem + 1vw, 1.85rem);
+      font-weight: 600;
+      margin: 0 0 var(--space-sm);
+      letter-spacing: -0.015em;
+      line-height: 1.18;
+    }
+    .project-aside {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .spec-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin: 0;
+    }
+    .spec-row {
+      display: grid;
+      gap: 0.15rem;
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .spec-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .spec-row dt {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .spec-row dd {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .tag-chip {
+      background: var(--chip-bg);
+      color: var(--tertiary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.55rem;
+      border-radius: var(--rounded);
+      display: inline-block;
+    }
+    .tag-chip-slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    /* Interactive Project Modules */
+    .interactive-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .interactive-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .interactive-box-head h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+    .arch-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .arch-tab {
+      min-height: 40px;
+      padding: 0.35rem 0.65rem;
+      border: 1px solid var(--button-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .arch-tab.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .arch-detail {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .arch-detail strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--secondary);
+      margin-bottom: 0.2rem;
+    }
+    .arch-detail p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .dual-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .dual-col {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .dual-col h5 {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+    }
+    .dual-col p {
+      margin: 0;
+      font-size: 0.88rem;
+    }
+
+    .eco-triad {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .eco-cell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .eco-cell strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--secondary);
+      margin-bottom: 0.2rem;
+    }
+    .eco-cell span {
+      font-size: 0.83rem;
+      color: var(--on-surface);
+    }
+
+    /* Roadmap & Partnership */
+    .eu-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .roadmap-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .roadmap-card h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.18rem;
+      font-weight: 600;
+    }
+    .roadmap-card p {
+      margin: 0;
+      font-size: 0.93rem;
+    }
+
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .partner-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .partner-card h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .partner-card p {
+      margin: 0;
+      font-size: 0.93rem;
+    }
+    .wp-list {
+      margin: var(--space-xs) 0 0;
+      padding-left: 1.15rem;
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: 0.3rem;
+    }
+
+    /* Coordinator Contacts */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: var(--space-xl);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+    .contact-lead h3 {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+    .coordinator-badge {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .coordinator-badge strong {
+      display: block;
+      font-size: 1.02rem;
+      color: var(--on-surface);
+    }
+    .coordinator-badge span {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--secondary);
+      font-weight: 500;
+      margin-top: 0.15rem;
+    }
+    .contact-items {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      flex-wrap: wrap;
+    }
+    .contact-info {
+      display: grid;
+      gap: 0.1rem;
+    }
+    .contact-info .c-type {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .contact-info .c-val {
+      font-family: var(--font-label);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--secondary);
+      word-break: break-all;
+    }
+
+    /* Footer Disclaimer */
+    .disclaimer-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .disclaimer-box p {
+      margin: 0;
+      max-width: 85ch;
+    }
+
+    /* Subtle reveal animation */
+    .fade-in {
+      animation: fadeIn var(--dur-short) var(--ease-out);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-layout,
+      .project-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .figures-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .track-strip,
+      .roadmap-grid,
+      .partners-grid,
+      .eco-triad {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .pinned-bar {
+        padding: var(--space-xs) var(--space-md);
+      }
+      .nav-links {
+        display: none;
+      }
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .figures-grid,
+      .pillars-grid,
+      .dual-compare {
+        grid-template-columns: 1fr;
+      }
+      .project-article,
+      .contact-grid {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pinned Language Switcher & Section Bar -->
+  <nav class="pinned-bar" aria-label="Language and section navigation">
+    <div class="pinned-inner">
+      <a href="#top" class="brand-mark">
+        <span>Active4th</span>
+        <span class="brand-tag" id="brand-tag">ECOSYSTEM</span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#sec-philosophy" class="nav-link" id="nav-phil">Філософія RBE</a>
+        <a href="#sec-table" class="nav-link" id="nav-table">Порівняння</a>
+        <a href="#sec-projects" class="nav-link" id="nav-proj">4 Проєкти</a>
+        <a href="#sec-partnership" class="nav-link" id="nav-part">Партнерство</a>
+        <a href="#sec-contacts" class="nav-link" id="nav-cont">Контакти</a>
+      </div>
+
+      <div class="lang-switcher" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn is-active" id="btn-lang-uk" onclick="setLanguage('uk')" aria-pressed="true">UA</button>
+        <button type="button" class="lang-btn" id="btn-lang-en" onclick="setLanguage('en')" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn" id="btn-lang-pl" onclick="setLanguage('pl')" aria-pressed="false">PL</button>
+        <button type="button" class="lang-btn" id="btn-lang-eo" onclick="setLanguage('eo')" aria-pressed="false">EO</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="page-grid">
+
+    <!-- Masthead / Hero -->
+    <header class="masthead">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill" id="hero-pill">ДОСЬЄ ІНІЦІАТИВИ</span>
+          <span class="dossier-meta" id="hero-meta">ACTIVE FORCE ECOSYSTEM · ERASMUS+ / HORIZON EUROPE / GREEN DEAL</span>
+        </div>
+        <span class="dossier-meta" id="hero-edition">UA / EN / PL / EO</span>
+      </div>
+
+      <div class="hero-layout">
+        <div>
+          <h1 class="hero-title" id="hero-title">Active4th (Active Force Ecosystem)</h1>
+          <p class="hero-standfirst" id="hero-standfirst"></p>
+          <p class="prose" id="hero-mission"></p>
+        </div>
+
+        <aside class="portal-card">
+          <p class="portal-label" id="hero-portal-label"></p>
+          <div class="portal-url-row">
+            <span class="portal-url-text" id="hero-portal-url">active4th.github.io/Home</span>
+            <button type="button" class="btn btn-primary btn-sm" id="copy-home-btn" onclick="copyText('active4th.github.io/Home', this)"></button>
+          </div>
+          <p class="prose" id="hero-portal-note" style="font-size: 0.9rem; color: var(--on-surface-variant);"></p>
+        </aside>
+      </div>
+
+      <div class="figures-grid" id="hero-figures"></div>
+    </header>
+
+    <!-- Section 1: Philosophy, Pedagogy & Tech Engine -->
+    <section id="sec-philosophy" aria-labelledby="s1-title">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">01</span>
+          <span class="dossier-pill" id="s1-pill">ПЕДАГОГІКА ТА ШІ</span>
+          <span class="dossier-meta" id="s1-meta">RBE = RBT + RBL · SDD</span>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title" id="s1-title"></h2>
+        <p class="section-standfirst" id="s1-standfirst"></p>
+      </div>
+
+      <p class="prose" id="s1-intro" style="margin-bottom: var(--space-lg);"></p>
+
+      <div class="track-strip" id="s1-track"></div>
+
+      <div class="pillars-grid" id="s1-pillars"></div>
+
+      <div class="aside-box">
+        <h3 class="aside-title" id="s1-stack-title"></h3>
+        <div class="stack-grid" id="s1-stack-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 2: Comparative Overview -->
+    <section id="sec-table" aria-labelledby="s2-title">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">02</span>
+          <span class="dossier-pill" id="s2-pill">ПОРІВНЯЛЬНА МАТРИЦЯ</span>
+          <span class="dossier-meta" id="s2-meta">4 ПРОЄКТИ ЕКОСИСТЕМИ</span>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title" id="s2-title"></h2>
+        <p class="section-standfirst" id="s2-standfirst"></p>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="Project domain filter">
+        <span class="filter-label" id="filter-label">Фільтр:</span>
+        <button type="button" class="filter-btn is-active" id="flt-all" onclick="filterProjects('all')"></button>
+        <button type="button" class="filter-btn" id="flt-chem" onclick="filterProjects('chem')"></button>
+        <button type="button" class="filter-btn" id="flt-digital" onclick="filterProjects('digital')"></button>
+        <button type="button" class="filter-btn" id="flt-eco" onclick="filterProjects('eco')"></button>
+        <button type="button" class="filter-btn" id="flt-universal" onclick="filterProjects('universal')"></button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="comp-table">
+          <thead>
+            <tr id="table-head-row"></tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Ecosystem Architecture SVG Schematic -->
+      <div class="diagram-card">
+        <div class="diagram-header">
+          <h3 id="diagram-title"></h3>
+          <span class="dossier-meta" id="diagram-sub">RBE + DIGITAL TWIN + INDUSTRY 4.0/5.0</span>
+        </div>
+        <div class="diagram-svg-wrap" id="ecosystem-svg-container"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Detailed Project Profiles -->
+    <section id="sec-projects" aria-labelledby="s3-title">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">03</span>
+          <span class="dossier-pill" id="s3-pill">ПРОФІЛІ ПРОЄКТІВ</span>
+          <span class="dossier-meta" id="s3-meta">WTIM · AI-VP-CHEM · ECOSOLVER · SUPERMAN</span>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title" id="s3-title"></h2>
+        <p class="section-standfirst" id="s3-standfirst"></p>
+      </div>
+
+      <div class="projects-stack" id="projects-container"></div>
+    </section>
+
+    <!-- Section 4: Cooperation Roadmap & Participation Formats -->
+    <section id="sec-partnership" aria-labelledby="s4-title">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">04</span>
+          <span class="dossier-pill" id="s4-pill">ПАРТНЕРСТВО ТА ДОРОЖНЯ КАРТА</span>
+          <span class="dossier-meta" id="s4-meta">ERASMUS+ · HORIZON EUROPE · GREEN DEAL</span>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title" id="s4-title"></h2>
+        <p class="section-standfirst" id="s4-standfirst"></p>
+      </div>
+
+      <div class="eu-strip" id="eu-programs-strip"></div>
+
+      <div class="roadmap-grid" id="roadmap-grid"></div>
+
+      <div class="section-head" style="margin-top: var(--space-xl);">
+        <h3 class="project-title" id="formats-title"></h3>
+        <p class="section-standfirst" id="formats-standfirst"></p>
+      </div>
+
+      <div class="partners-grid" id="partners-grid"></div>
+    </section>
+
+    <!-- Section 5: Direct Contacts & Legal Disclaimer -->
+    <section id="sec-contacts" aria-labelledby="s5-title">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">05</span>
+          <span class="dossier-pill" id="s5-pill">КОНТАКТИ КООРДИНАТОРА</span>
+          <span class="dossier-meta" id="s5-meta">IGOR SIKORSKY KPI</span>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-lead">
+          <h2 class="section-title" id="s5-title" style="font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);"></h2>
+          <p class="prose" id="s5-intro" style="margin-top: var(--space-sm);"></p>
+          <div class="coordinator-badge" id="coordinator-badge"></div>
+        </div>
+
+        <div class="contact-items" id="contact-items"></div>
+      </div>
+
+      <footer class="disclaimer-box" style="margin-top: var(--space-xl);">
+        <span class="dossier-meta" id="disclaimer-label"></span>
+        <p id="disclaimer-text"></p>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    let currentLang = 'uk';
+    let currentFilter = 'all';
+    let activeAiBlock = 0;
+
+    const UI_LABELS = {
+      uk: {
+        htmlLang: `uk`,
+        pageTitle: `Active4th (Active Force Ecosystem) — Освітньо-наукова екосистема`,
+        brandTag: `ЕКОСИСТЕМА`,
+        nav: { phil: `Філософія RBE`, table: `Порівняння`, proj: `4 Проєкти`, part: `Партнерство`, cont: `Контакти` },
+        copyBtn: `Копіювати`,
+        copiedBtn: `Скопійовано`,
+        jumpProfile: `До профілю`,
+        portalLabel: `Портал проєкту`,
+        filterLabel: `Фільтр:`,
+        filters: { all: `Усі (4)`, chem: `Вода та хімія`, digital: `Цифрові двійники й ШІ`, eco: `Екологія та енергетика`, universal: `Універсальний RBE` }
+      },
+      en: {
+        htmlLang: `en`,
+        pageTitle: `Active4th (Active Force Ecosystem) — Educational & Research Ecosystem`,
+        brandTag: `ECOSYSTEM`,
+        nav: { phil: `RBE Philosophy`, table: `Comparison`, proj: `4 Projects`, part: `Partnership`, cont: `Contacts` },
+        copyBtn: `Copy`,
+        copiedBtn: `Copied`,
+        jumpProfile: `View profile`,
+        portalLabel: `Project portal`,
+        filterLabel: `Filter:`,
+        filters: { all: `All (4)`, chem: `Water & Chemistry`, digital: `Digital Twins & AI`, eco: `Urban Ecology & Energy`, universal: `Universal RBE` }
+      },
+      pl: {
+        htmlLang: `pl`,
+        pageTitle: `Active4th (Active Force Ecosystem) — Ekosystem edukacyjno-naukowy`,
+        brandTag: `EKOSYSTEM`,
+        nav: { phil: `Filozofia RBE`, table: `Porównanie`, proj: `4 Projekty`, part: `Partnerstwo`, cont: `Kontakty` },
+        copyBtn: `Kopiuj`,
+        copiedBtn: `Skopiowano`,
+        jumpProfile: `Do profilu`,
+        portalLabel: `Portal projektu`,
+        filterLabel: `Filtr:`,
+        filters: { all: `Wszystkie (4)`, chem: `Woda i chemia`, digital: `Cyfrowe bliźniaki i AI`, eco: `Ekologia i energetyka`, universal: `Uniwersalny RBE` }
+      },
+      eo: {
+        htmlLang: `eo`,
+        pageTitle: `Active4th (Active Force Ecosystem) — Eduka kaj scienca ekosistemo`,
+        brandTag: `EKOSISTEMO`,
+        nav: { phil: `Filozofio RBE`, table: `Komparo`, proj: `4 Projektoj`, part: `Partnereco`, cont: `Kontaktoj` },
+        copyBtn: `Kopii`,
+        copiedBtn: `Kopiite`,
+        jumpProfile: `Al profilo`,
+        portalLabel: `Projekta portalo`,
+        filterLabel: `Filtrilo:`,
+        filters: { all: `Ĉiuj (4)`, chem: `Akvo kaj kemio`, digital: `Ciferecaj ĝemeloj kaj AI`, eco: `Ekologio kaj energetiko`, universal: `Universala RBE` }
+      }
+    };
+
+    const CONTENT = {
+      uk: {
+        heroPill: `ДОСЬЄ ІНІЦІАТИВИ`,
+        heroMeta: `ACTIVE FORCE ECOSYSTEM · ERASMUS+ · HORIZON EUROPE · EUROPEAN GREEN DEAL`,
+        heroTitle: `Active4th (Active Force Ecosystem)`,
+        heroStandfirst: `Міжнародна освітньо-наукова екосистема та чотири проєкти співпраці`,
+        heroMission: `Місія ініціативи: подолання кризи STEM-освіти та фрагментації дисциплін шляхом об’єднання школи, університету й індустрії через наукові дослідження (RBE = RBT + RBL) та агентний штучний інтелект.`,
+        heroPortalLabel: `Головний вебпортал екосистеми`,
+        heroPortalNote: `Презентації, концепції та відкриті відеоматеріали доступні на порталах ініціативи та кожного з чотирьох проєктів.`,
+        figures: [
+          { label: `Проєкти екосистеми`, value: `4`, note: `WTiM · AI-VP-Chem · EcoSolver · SuperMAN` },
+          { label: `Освітній масштаб`, value: `60 / 120`, note: `ECTS (ядро KA220-HED / подвійний диплом)` },
+          { label: `Грантовий обсяг`, value: `€400k`, note: `36 місяців (AI-VP-Chem та EcoSolver)` },
+          { label: `Глобальна дистрибуція`, value: `20+`, note: `мов автоматичного AI-дубляжу на YouTube` }
+        ],
+        s1Pill: `ФІЛОСОФІЯ, ПЕДАГОГІКА ТА ШІ`,
+        s1Meta: `RBE = RBT + RBL · SPECIFICATION-DRIVEN DEVELOPMENT`,
+        s1Title: `1. Філософія, педагогіка та технологічний рушій`,
+        s1Standfirst: `Безперервний дослідницький трек замість застарілої «довідникової» освіти та бюрократизації`,
+        s1Intro: `Сучасна природнича та інженерна освіта стикається з бюрократизацією, застарілою матеріальною базою та відривом аудиторної теорії від живого наукового пошуку. Екосистема Active4th усуває ці бар’єри, вибудовуючи безперервний маршрут від першого досліду в школі до індустріального R&D.`,
+        s1Track: [
+          { num: `ТРЕК 01`, title: `Школа та МАН України`, desc: `Перші кроки в шкільних наукових гуртках і Малій академії наук, безпечні експерименти й залучення до кафедральних проєктів.` },
+          { num: `ТРЕК 02`, title: `Університет: Бакалавр · Магістр · PhD`, desc: `Дослідницька робота з першого семестру, проєктування виробництв, подвійні дипломи 60/120 ECTS та кредитна мобільність.` },
+          { num: `ТРЕК 03`, title: `Клуби Total Science`, desc: `Відкрита наукова спільнота для будь-якого віку, що поєднує учителів-модераторів, дослідників і партнерів з індустрії.` }
+        ],
+        s1Pillars: [
+          { tag: `RBT`, title: `Research-Based Teaching (Навчання на основі досліджень)`, text: `Викладання на базі реальних наукових статей, патентів і здобутків кафедр університетів-партнерів та адаптованих матеріалів на кшталт спільноти IONiC VIPEr (ACS).` },
+          { tag: `RBL`, title: `Research-Based Learning (Дослідницьке учіння)`, text: `Суб’єктна дослідницька робота здобувачів із першого семестру навчання або ще зі шкільної лави замість пасивного заучування підручників-«довідників».` },
+          { tag: `MENTORS`, title: `Учителі та викладачі нового типу`, text: `Шкільний учитель природничих наук стає співдослідником і модератором, який залучає учнів до університетських проєктів, а викладач вищої школи переходить у роль стратегічного ментора.` },
+          { tag: `AI + SDD`, title: `ШІ як «велосипед для розуму»`, text: `У дусі тези Стіва Джобса агентна інженерія та методологія Specification-Driven Development (SDD) дозволяють предметним фахівцям самостійно створювати симулятори, ПЗ й цифрові курси без професійних програмістів.` }
+        ],
+        s1StackTitle: `Технологічний стек екосистеми Active4th`,
+        s1Stack: [
+          { name: `Google AI Studio`, role: `Швидке прототипування курсів та інтерфейсів` },
+          { name: `Antigravity + Stitch + OpenSpec`, role: `SDD-розробка спеціалізованого ПЗ та симуляторів` },
+          { name: `NotebookLM`, role: `Адаптація наукових статей на верифікованій джерельній базі` },
+          { name: `Агенти Hermes і Pi`, role: `Агентна оркестрація та трансформація наукових робіт` },
+          { name: `YouTube AI Dubbing`, role: `Глобальна дистрибуція контенту понад 20 мовами` }
+        ],
+        s2Pill: `ПОРІВНЯЛЬНА МАТРИЦЯ`,
+        s2Meta: `ВІДКРИТІ ДО МІЖНАРОДНОГО ПАРТНЕРСТВА`,
+        s2Title: `2. Порівняльний огляд чотирьох проєктів екосистеми`,
+        s2Standfirst: `Кожен із чотирьох взаємопов’язаних проєктів вирішує конкретні інженерні, галузеві або методологічні завдання`,
+        tableHeaders: [`Проєкт`, `Предметне ядро та фокус`, `Грантова рамка й обсяг`, `Ключові технології та методи`, `Портал проєкту`],
+        diagramTitle: `Архітектура взаємозв’язку проєктів Active4th`,
+        diagramNodes: {
+          core: `Active4th · RBE = RBT + RBL`,
+          wtimTitle: `WTiM (RBT_WaterChem)`,
+          wtimSub: `Дослідницький RBE + Водопідготовка`,
+          aivpTitle: `AI-VP-Chem (Virtual Productions)`,
+          aivpSub: `5-блоковий цифровий двійник + SCADA/ML`,
+          ecoTitle: `EcoSolver`,
+          ecoSub: `Синергія WTiM + AI-VP-Chem: WtE та WWTP`,
+          superTitle: `SuperMAN (+ DigChem4th)`,
+          superSub: `Універсальний RBE-конвеєр для 8 галузей`
+        },
+        s3Pill: `ДЕТАЛЬНІ ПРОФІЛІ`,
+        s3Meta: `КОНЦЕПЦІЇ, АРХІТЕКТУРА ТА ПОРТАЛИ`,
+        s3Title: `3. Детальні профілі чотирьох проєктів`,
+        s3Standfirst: `Сформовані концепції та готові структури для залучення університетів, шкіл і підприємств`,
+        projects: [
+          {
+            id: `wtim`,
+            category: `chem`,
+            index: `3.1`,
+            name: `WTiM — Water Treatment in the Middle (RBT_WaterChem)`,
+            subtitle: `Ініціатива «Polytechnic Chemistry» · Водопідготовка як технологічне ядро`,
+            framework: `Erasmus+ EMDM, KA220-HED, KA2 CBHE`,
+            scope: `120 ECTS (2 роки) · 60 ECTS (1 рік KA220-HED)`,
+            techChips: [`DWSIM`, `BPMN (Flowable / YAWL)`, `IONiC VIPEr (ACS)`, `Hermes Agent`, `Professor-to-Program`],
+            portal: `active4th.github.io/WTiM/`,
+            shortFocus: `Водопідготовка як інтегруюче ядро для дослідження і виробництва реагентів та матеріалів для неї`,
+            paragraphs: [
+              `Проєкт WTiM, розроблений у межах ініціативи «Polytechnic Chemistry», долає фрагментацію хімічних дисциплін через єдине технологічне ядро — процеси водопідготовки та водоочищення. Усі хімічні компоненти розглядаються в чіткому інженерному поділі на витратні реагенти та довговічні матеріали у контексті органічної, неорганічної, полімерної хімії, електрохімії та хімії композитів.`,
+              `Дворічна магістерська програма (120 ECTS, або 60 ECTS для першого року в межах KA220-HED) поєднує універсальний перший рік дослідження матеріалів і реагентів із подальшою спеціалізацією та кредитною мобільністю. З першого семестру студенти залучаються до лабораторних випробувань і проєктування промислових схем виробництва, використовують середовище DWSIM, BPMN-оркестрацію (Flowable / YAWL) та агентне перетворення наукових робіт викладачів («Professor-to-Program»).`
+            ],
+            extraType: `wtim`,
+            extraTitle: `Інженерний поділ компонентів водопідготовки`,
+            extraLeftTitle: `Витратні реагенти`,
+            extraLeftText: `Коагулянти, флокулянти, поверхнево-активні речовини (ПАР), інгібітори накипоутворення та корозії.`,
+            extraRightTitle: `Довговічні матеріали`,
+            extraRightText: `Зворотноосмотичні та нанофільтраційні мембрани, іонообмінні смоли та композитні носії.`
+          },
+          {
+            id: `aivp`,
+            category: `digital`,
+            index: `3.2`,
+            name: `AI-VP-Chem — Virtual Productions (AI-ChemEDU)`,
+            subtitle: `Хімічна інженерія · АСУ ТП · Кібербезпека / IT`,
+            framework: `Erasmus+ KA220-HED`,
+            scope: `36 місяців · €400 тис. · 120 / 60 ECTS`,
+            techChips: [`DWSIM v10+`, `CAPE-OPEN`, `OPC UA / Web SCADA`, `Python ML`, `Actix Web / Rust`, `YAWL / Flowable`, `OpenSpec`],
+            portal: `active4th.github.io/VirtualProductions/`,
+            shortFocus: `Міждисциплінарне об’єднання хімічної інженерії, АСУ ТП та кібербезпеки / IT для цифрового моделювання виробництв`,
+            paragraphs: [
+              `Проєкт AI-VP-Chem / Virtual Productions (Erasmus+ KA220-HED, тривалість 36 місяців, бюджет 400 тис. євро) усуває традиційну академічну ізольованість між хімічною інженерією, автоматизацією технологічних процесів (АСУ ТП) та інформаційними технологіями й безпекою. Освітньо-технологічне середовище побудоване на 5-блоковій хмарній архітектурі.`,
+              `Навчальна модель охоплює 4-семестрову програму подвійних дипломів (120 ECTS, 60 для KA220-HED) зі спільним першим роком та спеціалізацією на другому курсі за трьома треками: хімічна інженерія, автоматизація процесів і безпека інформаційних систем. Інфраструктурним ядром є постійна Міжфакультетська лабораторія Virtual Productions (і відповідний Open Source проєкт), а співпраця з провідними підприємствами України («Київтеплоенерго», «Рівнеазот») забезпечує роботу з реальними виробничими даними для підготовки «T-shaped» фахівців Індустрії 4.0/5.0.`
+            ],
+            extraType: `aivp`,
+            extraTitle: `Інтерактивна 5-блокова хмарна архітектура`,
+            blocks: [
+              { short: `01 · DWSIM`, title: `1. Фізико-хімічне моделювання`, desc: `Цифрові двійники реакторів і технологічних схем на базі DWSIM (v10+) та стандартів CAPE-OPEN.` },
+              { short: `02 · SCADA`, title: `2. Емуляція SCADA-керування`, desc: `Контури автоматичного регулювання (PID/MPC), тренажери операторів та потокова передача даних через OPC UA / Web SCADA.` },
+              { short: `03 · ML API`, title: `3. ML-оптимізація процесів`, desc: `Алгоритми машинного навчання та нейронні мережі для оптимізації технологічних режимів і контурів автоматизації через Python API.` },
+              { short: `04 · Dashboards`, title: `4. Рольові вебдашборди`, desc: `Хмарні інтерфейси для спільної роботи спеціалістів різних профілів (плюс екологи та економісти) у реальному часі.` },
+              { short: `05 · Security`, title: `5. Кібербезпека та мікросервіси`, desc: `Захист міжблокового обміну даними та надійна оркестрація через BPMN (YAWL / Flowable) або SDD-розробка (OpenSpec / BMad Method) на бекенді Actix Web / Rust.` }
+            ]
+          },
+          {
+            id: `ecosolver`,
+            category: `eco`,
+            index: `3.3`,
+            name: `EcoSolver — Міждисциплінарна міська екологія та енергоефективність`,
+            subtitle: `Хімічна технологія · Біотехнологія · Теплоенергетика`,
+            framework: `Erasmus+ KA220-HED`,
+            scope: `36 місяців · €400 тис. · 60 ECTS ядро / 120 ECTS подвійний диплом`,
+            techChips: [`SCADA-симулятори`, `Orange Data Mining`, `PyCaret`, `VR-безпека`, `Waste-to-Energy`, `WWTP`],
+            portal: `active4th.github.io/EcoSolver/`,
+            shortFocus: `Синергія хімічної технології, біотехнології та теплоенергетики на базі ключових екологічних об’єктів міської інфраструктури`,
+            paragraphs: [
+              `Проєкт EcoSolver здійснює перехід від «бюрократичної екології» до системної інженерної модернізації міської інфраструктури. Він поєднує WTiM (RBE і цифрове моделювання дослідницької діяльності) та Virtual Productions (цифрове моделювання інженерної діяльності), об’єднуючи три історично відокремлені галузі навколо двох реальних міських об’єктів: сміттєспалювальних заводів (Waste-to-Energy) та міських очисних споруд стічних вод (WWTP).`,
+              `Навчальний процес поєднує RBE-педагогіку, комп’ютерні симулятори аналітичного обладнання та SCADA для рівного доступу до лабораторій, візуальний аналіз даних і машинне навчання на реальних виробничих архівах (Orange Data Mining, PyCaret), а також VR-тренажери з промислової безпеки. Академічна архітектура передбачає 60 ECTS спільного ядра на 1-му курсі магістратури, 120 ECTS за подвійними дипломами та перспективу перенесення матриці на 3–4 курси бакалаврату.`
+            ],
+            extraType: `eco`,
+            extraTitle: `Тривимірна інженерна синергія на об’єктах WtE та WWTP`,
+            triad: [
+              { title: `Теплоенергетика`, desc: `Термодинаміка котлів та паротурбінна когенерація для ефективного отримання тепла й електроенергії.` },
+              { title: `Хімічна інженерія`, desc: `Багатоступеневе каталітичне газоочищення від діоксинів та NOx за стандартами ЄС (досвід Скандинавії та Швейцарії в межах міст).` },
+              { title: `Біотехнологія`, desc: `Анаеробне зброджування в метантенках із генерацією біогазу та біологічна обробка фільтрату.` }
+            ]
+          },
+          {
+            id: `superman`,
+            category: `universal`,
+            index: `3.4`,
+            name: `SuperMAN — Універсальний RBE-конвеєр`,
+            subtitle: `Універсальний методологічний аналог WTiM для 8 галузей промисловості`,
+            framework: `Erasmus+ (KA1, KA2, KA220-HED, SCH, ADU), Open Access`,
+            scope: `Мережа МАН України та ЗВО · 8 галузей`,
+            techChips: [`3-рівневий алгоритм джерел`, `DigChem4th`, `NotebookLM`, `AI Studio`, `Stitch`, `Antigravity`],
+            portal: `active4th.github.io/SuperMAN/`,
+            shortFocus: `Універсальний методологічний аналог WTiM для 8 галузей промисловості`,
+            paragraphs: [
+              `Якщо WTiM є спеціалізованим підходом до водопідготовки, то SuperMAN — це його повний універсальний методологічний аналог для будь-якої лабораторно-дослідницької кафедри у 8 напрямах: хімія, хімічна інженерія, біотехнологія, харчові технології, сільське господарство й агрономія, фармація, екологія та матеріалознавство.`,
+              `Аналітичне поле DigChem4th (перспективний проєкт) оцифровує фізико-хімічні методи досліджень (спектрофотометрію, хроматографію, рентгенографію тощо) у прив’язці до реальних задач, а стек Google (NotebookLM, AI Studio, Stitch, Antigravity) автоматизує створення інтерактивних глосаріїв, симуляторів методик і тестів зі зниженим ризиком галюцинацій. Освітньо-видавничий конвеєр веде від міні-курсів до колективної кафедральної монографії та підручника нового покоління, вивільняючи час викладачів для менторства.`
+            ],
+            extraType: `super`,
+            extraTitle: `3-рівневий алгоритм джерел та 8 галузей`,
+            levels: [
+              { title: `Рівень 1`, desc: `Авторські патенти та наукові статті кафедри` },
+              { title: `Рівень 2`, desc: `Класичні фундаментальні наукові праці` },
+              { title: `Рівень 3`, desc: `Сучасні міжнародні дослідження (Web of Science / Scopus)` }
+            ],
+            sectors: [`Хімія`, `Хімічна інженерія`, `Біотехнологія`, `Харчові технології`, `Агрономія`, `Фармація`, `Екологія`, `Матеріалознавство`]
+          }
+        ],
+        s4Pill: `ЗАПРОШЕННЯ ДО СПІВПРАЦІ`,
+        s4Meta: `ДОРОЖНЯ КАРТА ТА ФОРМАТИ УЧАСТІ`,
+        s4Title: `4. Запрошення до співпраці та дорожня карта партнерства`,
+        s4Standfirst: `Ініціатива Active4th відкрита до академічних обмінів, грантових консорціумів і трансферу технологій у Європі та за її межами`,
+        euPrograms: [`Erasmus+ KA1`, `KA2`, `KA220-HED`, `EMDM`, `KA2 CBHE`, `SCH`, `ADU`, `Horizon Europe`, `European Green Deal`],
+        roadmap: [
+          { num: `ЕТАП 01`, title: `Аудит та прототипування`, desc: `Адаптація наукових статей і патентів за методикою RBT (з використанням ШІ), створення перших дистанційних курсів та пілотних цифрових двійників.` },
+          { num: `ЕТАП 02`, title: `Формування мережі`, desc: `Запуск спільнот Total Science за участю вчителів природничих наук, проведення конкурсів RBE та підготовка колективних кафедральних монографій.` },
+          { num: `ЕТАП 03`, title: `Масштабування`, desc: `Запуск спільних освітніх програм бакалаврату та магістратури (включно з подвійними дипломами), видання підручників нового покоління та залучення індустріальних партнерів.` }
+        ],
+        formatsTitle: `Формати участі для партнерів`,
+        formatsStandfirst: `Від локального пілотного курсу до лідерства в міжнародному грантовому консорціумі`,
+        partners: [
+          {
+            badge: `ЗВО ТА НАУКОВІ ІНСТИТУТИ`,
+            title: `Заклади вищої освіти та дослідницькі центри`,
+            desc: `Входження до консорціумів Erasmus+, спільне наукове керівництво магістрантами й аспірантами, обмін викладачами та відкритий доступ до навчальних модулів.`,
+            bullets: [
+              `WP-A: дизайн навчальних планів і програм 60/120 ECTS`,
+              `WP-B: цифровий хаб, симулятори, ML та VR-тренажери`,
+              `WP-C: академічна мобільність та забезпечення якості`
+            ]
+          },
+          {
+            badge: `ШКОЛИ, ЛІЦЕЇ ТА МАН`,
+            title: `Заклади середньої освіти та осередки МАН`,
+            desc: `Запуск наукових клубів Total Science, адаптація вчителів природничих наук у ролі міжнародних співдослідників і модераторів.`,
+            bullets: [
+              `Раннє залучення учнів до безпечних експериментів`,
+              `Участь у реальних кафедральних дослідженнях університетів`,
+              `Підготовка конкурсних робіт МАН на основі живих даних`
+            ]
+          },
+          {
+            badge: `ІНДУСТРІЯ ТА R&D`,
+            title: `Промислові підприємства та R&D-компанії`,
+            desc: `Надання реальних технологічних кейсів і виробничих архівів для ML-оптимізації та участь у спільних прикладних дослідженнях.`,
+            bullets: [
+              `Тематики: водопідготовка, Waste-to-Energy, WWTP, хімія, автоматизація`,
+              `Залучення випускників із «T-shaped» інженерно-цифровою підготовкою`,
+              `Організація цільового перенавчання кадрів за необхідності`
+            ]
+          }
+        ],
+        s5Pill: `ПРЯМІ КОНТАКТИ`,
+        s5Meta: `ЗВ’ЯЗОК ІЗ КООРДИНАТОРОМ ІНІЦІАТИВИ`,
+        s5Title: `Обговорити партнерство або отримати грантову документацію`,
+        s5Intro: `Для обговорення формату співпраці, організації онлайн-зустрічі чи підготовки спільних заявок звертайтеся безпосередньо до координатора (автора) ініціативи:`,
+        coordinatorName: `Доцент Сергій Концевой`,
+        coordinatorOrg: `КПІ ім. Ігоря Сікорського (Координатор та автор ініціативи Active4th)`,
+        contacts: [
+          { type: `Електронна пошта`, val: `kontsevoi.serhii@edu.kpi.ua`, copyVal: `kontsevoi.serhii@edu.kpi.ua` },
+          { type: `Telegram`, val: `@serkon157 (t.me/serkon157)`, copyVal: `t.me/serkon157` },
+          { type: `LinkedIn`, val: `linkedin.com/in/SerKon157`, copyVal: `linkedin.com/in/SerKon157` },
+          { type: `Facebook-спільнота Active4th`, val: `facebook.com/groups/1142483138752798`, copyVal: `facebook.com/groups/1142483138752798` },
+          { type: `Facebook-спільнота WTiM`, val: `facebook.com/groups/853644870520442`, copyVal: `facebook.com/groups/853644870520442` }
+        ],
+        disclaimerLabel: `Правове застереження`,
+        disclaimerText: `Екосистема Active4th та представлені проєктні ініціативи узгоджені з пріоритетами Erasmus+ (KA220-HED), Horizon Europe та European Green Deal. Погляди й освітні концепції відображають позицію авторів ініціативи та не обов’язково є офіційною позицією Європейського Союзу або Виконавчого агентства EACEA.`
+      },
+
+      en: {
+        heroPill: `INITIATIVE DOSSIER`,
+        heroMeta: `ACTIVE FORCE ECOSYSTEM · ERASMUS+ · HORIZON EUROPE · EUROPEAN GREEN DEAL`,
+        heroTitle: `Active4th (Active Force Ecosystem)`,
+        heroStandfirst: `An International Educational and Research Ecosystem and Four Cooperation Projects`,
+        heroMission: `Mission of the initiative: overcoming the crisis in STEM education and the fragmentation of disciplines by uniting school, university and industry through scientific research (RBE = RBT + RBL) and agentic artificial intelligence.`,
+        heroPortalLabel: `Main Ecosystem Web Portal`,
+        heroPortalNote: `Presentations, concept documents, and video materials are available on the ecosystem portal and each project's dedicated portal.`,
+        figures: [
+          { label: `Ecosystem Projects`, value: `4`, note: `WTiM · AI-VP-Chem · EcoSolver · SuperMAN` },
+          { label: `Academic Architecture`, value: `60 / 120`, note: `ECTS (KA220-HED core / double degree)` },
+          { label: `Grant Scope`, value: `€400k`, note: `36 months (AI-VP-Chem & EcoSolver)` },
+          { label: `Global Distribution`, value: `20+`, note: `languages via automatic YouTube AI dubbing` }
+        ],
+        s1Pill: `PEDAGOGY & AI ENGINE`,
+        s1Meta: `RBE = RBT + RBL · SPECIFICATION-DRIVEN DEVELOPMENT`,
+        s1Title: `1. Philosophy, Pedagogy and Technology Engine`,
+        s1Standfirst: `A continuous research track replacing "reference-book" textbooks, bureaucratisation and theory-practice gaps`,
+        s1Intro: `Modern natural-science and engineering education faces bureaucratisation, outdated material resources, and a gap between classroom theory and living scientific inquiry. Active4th removes these barriers by building a continuous path from the first school experiment to industrial R&D.`,
+        s1Track: [
+          { num: `TRACK 01`, title: `School Clubs & MAN of Ukraine`, desc: `First steps in school science clubs and the Junior Academy of Sciences (MAN), safe experiments and involvement in university projects.` },
+          { num: `TRACK 02`, title: `University: BSc · MSc · PhD`, desc: `Subject-matter research from the first semester, industrial flowsheet design, 60/120 ECTS double degrees and credit mobility.` },
+          { num: `TRACK 03`, title: `Total Science Clubs`, desc: `Lifelong open science communities for people of any age, connecting school moderator-teachers, university mentors and industry.` }
+        ],
+        s1Pillars: [
+          { tag: `RBT`, title: `Research-Based Teaching`, text: `Teaching based on real scientific papers, patents and achievements of partner university departments, using suitably adapted learning materials similar to the IONiC VIPEr (ACS) community.` },
+          { tag: `RBL`, title: `Research-Based Learning`, text: `Learners' own active research work from the first semester of study, or even from the school bench, replacing passive textbook memorisation.` },
+          { tag: `MENTORS`, title: `A New Type of Teachers and Lecturers`, text: `A school natural-science teacher becomes a co-researcher and moderator who involves pupils in university projects, while a university lecturer moves into the role of strategic mentor.` },
+          { tag: `AI + SDD`, title: `AI as a "Bicycle for the Mind"`, text: `In the spirit of Steve Jobs's idea, agentic engineering and Specification-Driven Development (SDD) enable subject-matter specialists to create specialised software, simulators and digital courses without professional programmers.` }
+        ],
+        s1StackTitle: `Active4th Technology Stack`,
+        s1Stack: [
+          { name: `Google AI Studio`, role: `Rapid prototyping of courses and interfaces` },
+          { name: `Antigravity + Stitch + OpenSpec`, role: `SDD development of specialised software & simulators` },
+          { name: `NotebookLM`, role: `Adaptation of scientific papers on a verified source base` },
+          { name: `Hermes & Pi Agents`, role: `Agentic orchestration and "Professor-to-Program" conversion` },
+          { name: `YouTube AI Dubbing`, role: `Global distribution of learning content in 20+ languages` }
+        ],
+        s2Pill: `COMPARATIVE MATRIX`,
+        s2Meta: `OPEN TO INTERNATIONAL PARTNERSHIP`,
+        s2Title: `2. Comparative Overview of the Four Ecosystem Projects`,
+        s2Standfirst: `Four interrelated projects addressing specific engineering, sectoral or methodological tasks`,
+        tableHeaders: [`Project`, `Subject core and focus`, `Grant framework and scope`, `Key technologies and methods`, `Project portal`],
+        diagramTitle: `Active4th Ecosystem Architecture & Synergy`,
+        diagramNodes: {
+          core: `Active4th · RBE = RBT + RBL`,
+          wtimTitle: `WTiM (RBT_WaterChem)`,
+          wtimSub: `Research RBE + Water Treatment Core`,
+          aivpTitle: `AI-VP-Chem (Virtual Productions)`,
+          aivpSub: `5-Block Digital Twin + SCADA/ML`,
+          ecoTitle: `EcoSolver`,
+          ecoSub: `WTiM + AI-VP-Chem Synergy: WtE & WWTP`,
+          superTitle: `SuperMAN (+ DigChem4th)`,
+          superSub: `Universal RBE Pipeline for 8 Sectors`
+        },
+        s3Pill: `DETAILED PROFILES`,
+        s3Meta: `CONCEPTS, ARCHITECTURE & PORTALS`,
+        s3Title: `3. Detailed Profiles of the Four Projects`,
+        s3Standfirst: `Ready structures and developed concepts for engaging universities, schools and industrial enterprises`,
+        projects: [
+          {
+            id: `wtim`,
+            category: `chem`,
+            index: `3.1`,
+            name: `WTiM — Water Treatment in the Middle (RBT_WaterChem)`,
+            subtitle: `"Polytechnic Chemistry" Initiative · Water Treatment Integrating Core`,
+            framework: `Erasmus+ EMDM, KA220-HED, KA2 CBHE`,
+            scope: `120 ECTS (2 years) · 60 ECTS (KA220-HED Year 1)`,
+            techChips: [`DWSIM`, `BPMN (Flowable / YAWL)`, `IONiC VIPEr (ACS)`, `Hermes Agent`, `Professor-to-Program`],
+            portal: `active4th.github.io/WTiM/`,
+            shortFocus: `Water treatment as an integrating core for research on, and production of, reagents and materials used in it`,
+            paragraphs: [
+              `Developed within the "Polytechnic Chemistry" initiative, WTiM overcomes the fragmentation of chemical disciplines through a single technological core — water treatment and purification processes. All chemical components are considered in a clear engineering division into consumable reagents and durable materials across organic, inorganic and polymer chemistry, electrochemistry and the chemistry of composites.`,
+              `The two-year master's programme (120 ECTS, or 60 ECTS for the first year within KA220-HED) combines a universal first year of research on materials and reagents with subsequent specialisation and credit mobility. From the first semester, students take part in laboratory tests and industrial production design, using DWSIM, BPMN orchestration (Flowable / YAWL) and agent-based transformation of lecturers' research papers into courses ("Professor-to-Program").`
+            ],
+            extraType: `wtim`,
+            extraTitle: `Engineering Division of Water Treatment Components`,
+            extraLeftTitle: `Consumable Reagents`,
+            extraLeftText: `Coagulants, flocculants, surfactants, scale and corrosion inhibitors.`,
+            extraRightTitle: `Durable Materials`,
+            extraRightText: `Reverse-osmosis and nanofiltration membranes, ion-exchange resins and composite media.`
+          },
+          {
+            id: `aivp`,
+            category: `digital`,
+            index: `3.2`,
+            name: `AI-VP-Chem — Virtual Productions (AI-ChemEDU)`,
+            subtitle: `Chemical Engineering · Process Control (APCS) · Cybersecurity / IT`,
+            framework: `Erasmus+ KA220-HED`,
+            scope: `36 months · €400k · 120 / 60 ECTS`,
+            techChips: [`DWSIM v10+`, `CAPE-OPEN`, `OPC UA / Web SCADA`, `Python ML`, `Actix Web / Rust`, `YAWL / Flowable`, `OpenSpec`],
+            portal: `active4th.github.io/VirtualProductions/`,
+            shortFocus: `Interdisciplinary integration of chemical engineering, process control systems (APCS) and cybersecurity / IT for digital modelling of production facilities`,
+            paragraphs: [
+              `AI-VP-Chem / Virtual Productions (Erasmus+ KA220-HED, 36 months, €400k) eliminates the traditional academic isolation between chemical engineering, process automation (APCS), and information technology and security. The educational and technological environment is built on a 5-block cloud architecture.`,
+              `The educational model comprises a 4-semester double-degree programme (120 ECTS, 60 for KA220-HED) with a shared first year and Year-2 specialisation across three tracks: chemical engineering, process automation, and information systems security. Its infrastructural core is the permanent Interfaculty Virtual Productions Laboratory (and an Open Source project), while cooperation with leading Ukrainian enterprises ("Kyivteploenergo", "Rivneazot") ensures real production data for training "T-shaped" specialists for Industry 4.0/5.0.`
+            ],
+            extraType: `aivp`,
+            extraTitle: `Interactive 5-Block Cloud Architecture`,
+            blocks: [
+              { short: `01 · DWSIM`, title: `1. Physicochemical Modelling`, desc: `Digital twins of reactors and process flowsheets based on DWSIM (v10+) and CAPE-OPEN standards.` },
+              { short: `02 · SCADA`, title: `2. SCADA Control Emulation`, desc: `Automatic control loops (PID/MPC), operator training simulators and streaming data transfer via OPC UA / Web SCADA.` },
+              { short: `03 · ML API`, title: `3. ML Process Optimisation`, desc: `Machine-learning algorithms and neural networks for optimising process regimes and automation loops via Python API.` },
+              { short: `04 · Dashboards`, title: `4. Role-Based Web Dashboards`, desc: `Cloud interfaces for real-time collaboration between specialists of different profiles (plus ecologists and economists).` },
+              { short: `05 · Security`, title: `5. Cybersecurity & Microservices`, desc: `Protection of inter-block data exchange and reliable orchestration via BPMN (YAWL / Flowable) or SDD (OpenSpec / BMad Method) on Actix Web / Rust.` }
+            ]
+          },
+          {
+            id: `ecosolver`,
+            category: `eco`,
+            index: `3.3`,
+            name: `EcoSolver — Interdisciplinary Urban Ecology and Energy Efficiency`,
+            subtitle: `Chemical Technology · Biotechnology · Heat & Power Engineering`,
+            framework: `Erasmus+ KA220-HED`,
+            scope: `36 months · €400k · 60 ECTS core / 120 ECTS double degree`,
+            techChips: [`SCADA Simulators`, `Orange Data Mining`, `PyCaret`, `VR Safety Training`, `Waste-to-Energy`, `WWTP`],
+            portal: `active4th.github.io/EcoSolver/`,
+            shortFocus: `Synergy of chemical technology, biotechnology and heat and power engineering, based on key environmental facilities of urban infrastructure`,
+            paragraphs: [
+              `EcoSolver moves from "bureaucratic ecology" to systematic engineering modernisation of urban infrastructure. It combines WTiM (RBE and digital modelling of research activity) and Virtual Productions (digital modelling of engineering activity), uniting three historically separate disciplines around two real urban facilities: waste-to-energy (WtE) plants and municipal wastewater treatment plants (WWTP).`,
+              `The educational process combines RBE pedagogy, analytical-equipment and SCADA computer simulators for equal lab access, visual data analysis and machine learning on real production archives (Orange Data Mining, PyCaret), and VR industrial-safety simulators. The academic architecture offers 60 ECTS of a shared first-year core and 120 ECTS under double-degree agreements, with long-term transfer to Bachelor's years 3–4.`
+            ],
+            extraType: `eco`,
+            extraTitle: `Three-Discipline Synergy at WtE and WWTP Facilities`,
+            triad: [
+              { title: `Heat & Power Engineering`, desc: `Boiler thermodynamics and steam-turbine cogeneration for clean urban heat and power recovery.` },
+              { title: `Chemical Engineering`, desc: `Multi-stage catalytic flue-gas cleaning of dioxins and NOx to EU standards (Scandinavian and Swiss urban plant experience).` },
+              { title: `Biotechnology`, desc: `Anaerobic digestion in digesters with biogas generation and biological treatment of the filtrate.` }
+            ]
+          },
+          {
+            id: `superman`,
+            category: `universal`,
+            index: `3.4`,
+            name: `SuperMAN — A Universal RBE Pipeline`,
+            subtitle: `Universal Methodological Counterpart of WTiM for 8 Industrial Sectors`,
+            framework: `Erasmus+ (KA1, KA2, KA220-HED, SCH, ADU), Open Access`,
+            scope: `Network of MAN & Higher Education Institutions · 8 Sectors`,
+            techChips: [`3-Level Source Decomposition`, `DigChem4th`, `NotebookLM`, `AI Studio`, `Stitch`, `Antigravity`],
+            portal: `active4th.github.io/SuperMAN/`,
+            shortFocus: `A universal methodological counterpart of WTiM for 8 industrial sectors`,
+            paragraphs: [
+              `While WTiM focuses on water treatment, SuperMAN is its full universal methodological counterpart for any laboratory and research department across 8 fields: chemistry, chemical engineering, biotechnology, food technology, agriculture and agronomy, pharmacy, ecology and materials science.`,
+              `The DigChem4th analytical field digitises physicochemical research methods (spectrophotometry, chromatography, X-ray diffraction) tied to real tasks, while the Google stack (NotebookLM, AI Studio, Stitch, Antigravity) automates interactive glossaries, method simulators and tests with reduced hallucination risk. The educational-publishing pipeline leads from mini-courses to a collective departmental monograph and an integrated next-generation textbook.`
+            ],
+            extraType: `super`,
+            extraTitle: `3-Level Source Algorithm & 8 Target Sectors`,
+            levels: [
+              { title: `Level 1`, desc: `The department's own patents and scientific papers` },
+              { title: `Level 2`, desc: `Classic fundamental works in the discipline` },
+              { title: `Level 3`, desc: `Current international research (Web of Science / Scopus)` }
+            ],
+            sectors: [`Chemistry`, `Chemical Engineering`, `Biotechnology`, `Food Technology`, `Agriculture & Agronomy`, `Pharmacy`, `Ecology`, `Materials Science`]
+          }
+        ],
+        s4Pill: `INVITATION TO COOPERATE`,
+        s4Meta: `PARTNERSHIP ROADMAP & PARTICIPATION FORMATS`,
+        s4Title: `4. Invitation to Cooperate and the Partnership Roadmap`,
+        s4Standfirst: `Aligned with EU priorities and open to academic exchanges and technology transfer across Europe and worldwide`,
+        euPrograms: [`Erasmus+ KA1`, `KA2`, `KA220-HED`, `EMDM`, `KA2 CBHE`, `SCH`, `ADU`, `Horizon Europe`, `European Green Deal`],
+        roadmap: [
+          { num: `STAGE 01`, title: `Audit and Prototyping`, desc: `Adaptation of papers and patents using the RBT method (with AI), creation of the first distance-learning courses and pilot digital twins.` },
+          { num: `STAGE 02`, title: `Building the Network`, desc: `Launching Total Science communities with natural-science teachers, holding RBE competitions and preparing departmental monographs.` },
+          { num: `STAGE 03`, title: `Scaling Up`, desc: `Launching joint bachelor's and master's programmes (including double degrees), publishing next-generation textbooks and engaging industry partners.` }
+        ],
+        formatsTitle: `Forms of Participation for Partners`,
+        formatsStandfirst: `From a local pilot course to leadership of an international grant consortium`,
+        partners: [
+          {
+            badge: `HEIs & RESEARCH INSTITUTES`,
+            title: `Higher Education Institutions & Research Centres`,
+            desc: `Joining Erasmus+ consortia, joint supervision of master's and doctoral students, lecturer exchanges and open access to learning modules.`,
+            bullets: [
+              `WP-A: design of curricula and 60/120 ECTS programmes`,
+              `WP-B: digital hub, simulators, ML and VR environments`,
+              `WP-C: academic mobility and quality assurance`
+            ]
+          },
+          {
+            badge: `SCHOOLS, LYCEUMS & MAN`,
+            title: `Schools, Specialised Lyceums & MAN Branches`,
+            desc: `Launching Total Science clubs and adapting natural-science teachers to the role of international co-researchers and moderators.`,
+            bullets: [
+              `Early involvement of pupils in safe laboratory experiments`,
+              `Participation in real departmental university research`,
+              `Direct pathway to Junior Academy of Sciences (MAN) competitions`
+            ]
+          },
+          {
+            badge: `INDUSTRY & R&D`,
+            title: `Industrial Enterprises & R&D Companies`,
+            desc: `Providing real technological cases and production archives for ML optimisation and joining applied R&D collaborations.`,
+            bullets: [
+              `Domains: water treatment, Waste-to-Energy, WWTP, chemistry, automation`,
+              `Hiring graduates with "T-shaped" engineering and digital training`,
+              `Organising targeted staff retraining programmes where needed`
+            ]
+          }
+        ],
+        s5Pill: `DIRECT CONTACTS`,
+        s5Meta: `COORDINATOR & INITIATIVE AUTHOR`,
+        s5Title: `Discuss Cooperation or Request Grant Documentation`,
+        s5Intro: `To discuss partnership formats, arrange an online meeting or obtain grant documentation, please contact the coordinator (author) of the initiative directly:`,
+        coordinatorName: `Associate Professor Serhii Kontsevoi`,
+        coordinatorOrg: `Igor Sikorsky Kyiv Polytechnic Institute (Coordinator & Author of Active4th)`,
+        contacts: [
+          { type: `Email`, val: `kontsevoi.serhii@edu.kpi.ua`, copyVal: `kontsevoi.serhii@edu.kpi.ua` },
+          { type: `Telegram`, val: `@serkon157 (t.me/serkon157)`, copyVal: `t.me/serkon157` },
+          { type: `LinkedIn`, val: `linkedin.com/in/SerKon157`, copyVal: `linkedin.com/in/SerKon157` },
+          { type: `Facebook Community (Active4th)`, val: `facebook.com/groups/1142483138752798`, copyVal: `facebook.com/groups/1142483138752798` },
+          { type: `Facebook Community (WTiM)`, val: `facebook.com/groups/853644870520442`, copyVal: `facebook.com/groups/853644870520442` }
+        ],
+        disclaimerLabel: `Legal disclaimer`,
+        disclaimerText: `The Active4th ecosystem and the project initiatives presented are aligned with the priorities of Erasmus+ (KA220-HED), Horizon Europe and the European Green Deal. The views and educational concepts reflect the position of the initiative's authors and are not necessarily the official position of the European Union or the European Education and Culture Executive Agency (EACEA).`
+      },
+
+      pl: {
+        heroPill: `DOSSIER INICJATYWY`,
+        heroMeta: `ACTIVE FORCE ECOSYSTEM · ERASMUS+ · HORYZONT EUROPA · ZIELONY ŁAD`,
+        heroTitle: `Active4th (Active Force Ecosystem)`,
+        heroStandfirst: `Międzynarodowy ekosystem edukacyjno-naukowy i cztery projekty współpracy`,
+        heroMission: `Misja inicjatywy: przezwyciężenie kryzysu edukacji STEM i fragmentacji dyscyplin poprzez połączenie szkoły, uczelni i przemysłu za pomocą badań naukowych (RBE = RBT + RBL) oraz agentowej sztucznej inteligencji.`,
+        heroPortalLabel: `Główny portal internetowy ekosystemu`,
+        heroPortalNote: `Prezentacje, dokumenty koncepcyjne i materiały wideo są dostępne na portalu głównym oraz na portalach poszczególnych projektów.`,
+        figures: [
+          { label: `Projekty ekosystemu`, value: `4`, note: `WTiM · AI-VP-Chem · EcoSolver · SuperMAN` },
+          { label: `Architektura ECTS`, value: `60 / 120`, note: `ECTS (rdzeń KA220-HED / podwójny dyplom)` },
+          { label: `Budżet grantowy`, value: `€400k`, note: `36 miesięcy (AI-VP-Chem i EcoSolver)` },
+          { label: `Globalny zasięg`, value: `20+`, note: `języków automatycznego dubbingu AI na YouTube` }
+        ],
+        s1Pill: `PEDAGOGIKA I SILNIK AI`,
+        s1Meta: `RBE = RBT + RBL · SPECIFICATION-DRIVEN DEVELOPMENT`,
+        s1Title: `1. O inicjatywie Active4th: filozofia, pedagogika i silnik technologiczny`,
+        s1Standfirst: `Ciągła ścieżka badawcza zastępująca podręczniki-„vademekum”, biurokratyzację i oderwanie od praktyki`,
+        s1Intro: `Współczesna edukacja przyrodnicza i inżynierska stoi w obliczu biurokratyzacji, przestarzałej bazy materialnej i oderwania teorii od żywych badań. Ekosystem Active4th usuwa te bariery, budując ciągłą ścieżkę od pierwszego eksperymentu w szkole po przemysłowe R&D.`,
+        s1Track: [
+          { num: `ŚCIEŻKA 01`, title: `Szkoły i Mała Akademia Nauk (MAN)`, desc: `Pierwsze kroki w szkolnych kołach naukowych i MAN Ukrainy, bezpieczne eksperymenty i udział w projektach uczelnianych.` },
+          { num: `ŚCIEŻKA 02`, title: `Uczelnia: Licencjat · Magister · PhD`, desc: `Praca badawcza od pierwszego semestru, projektowanie zakładów przemysłowych, podwójne dyplomy 60/120 ECTS i mobilność kredytowa.` },
+          { num: `ŚCIEŻKA 03`, title: `Kluby Total Science`, desc: `Otwarte kluby naukowe dla osób w każdym wieku, łączące nauczycieli-moderatorów, wykładowców i przemysł.` }
+        ],
+        s1Pillars: [
+          { tag: `RBT`, title: `Research-Based Teaching`, text: `Nauczanie oparte na rzeczywistych artykułach naukowych, patentach i osiągnięciach katedr uczelni partnerskich oraz na zaadaptowanych materiałach podobnych do społeczności IONiC VIPEr (ACS).` },
+          { tag: `RBL`, title: `Research-Based Learning`, text: `Podmiotowa praca badawcza uczących się od pierwszego semestru studiów, a nawet od szkolnej ławy, zamiast biernego odtwarzania podręczników.` },
+          { tag: `MENTORS`, title: `Nauczyciele i wykładowcy nowego typu`, text: `Szkolny nauczyciel przedmiotów przyrodniczych staje się współbadaczem i moderatorem włączającym uczniów w projekty uniwersyteckie, a wykładowca pełni rolę strategicznego mentora.` },
+          { tag: `AI + SDD`, title: `AI jako „rower dla umysłu”`, text: `W duchu tezy Steve’a Jobsa agentowa inżynieria i metodyka Specification-Driven Development (SDD) pozwalają specjalistom dziedzinowym samodzielnie tworzyć oprogramowanie, symulatory i kursy cyfrowe bez zawodowych programistów.` }
+        ],
+        s1StackTitle: `Stos technologiczny ekosystemu Active4th`,
+        s1Stack: [
+          { name: `Google AI Studio`, role: `Szybkie prototypowanie kursów i interfejsów` },
+          { name: `Antigravity + Stitch + OpenSpec`, role: `Rozwój SDD wyspecjalizowanego oprogramowania i symulatorów` },
+          { name: `NotebookLM`, role: `Adaptacja artykułów naukowych na zweryfikowanej bazie źródłowej` },
+          { name: `Agenci Hermes i Pi`, role: `Orkiestracja agentowa i transformacja „Professor-to-Program”` },
+          { name: `YouTube AI Dubbing`, role: `Globalna dystrybucja treści dydaktycznych w ponad 20 językach` }
+        ],
+        s2Pill: `MACIERZ PORÓWNAWCZA`,
+        s2Meta: `OTWARTE NA WSPÓŁPRACĘ MIĘDZYNARODOWĄ`,
+        s2Title: `2. Przegląd porównawczy czterech projektów ekosystemu`,
+        s2Standfirst: `Cztery wzajemnie powiązane projekty rozwiązujące konkretne zadania inżynierskie, branżowe i metodyczne`,
+        tableHeaders: [`Projekt`, `Rdzeń tematyczny i zakres`, `Ramy grantowe i skala`, `Kluczowe technologie i metody`, `Portal projektu`],
+        diagramTitle: `Architektura synergii projektów Active4th`,
+        diagramNodes: {
+          core: `Active4th · RBE = RBT + RBL`,
+          wtimTitle: `WTiM (RBT_WaterChem)`,
+          wtimSub: `Badawcze RBE + Uzdatnianie wody`,
+          aivpTitle: `AI-VP-Chem (Virtual Productions)`,
+          aivpSub: `5-blokowy bliźniak cyfrowy + SCADA/ML`,
+          ecoTitle: `EcoSolver`,
+          ecoSub: `Synergia WTiM + AI-VP-Chem: WtE i WWTP`,
+          superTitle: `SuperMAN (+ DigChem4th)`,
+          superSub: `Uniwersalny potok RBE dla 8 branż`
+        },
+        s3Pill: `PROFILE SZCZEGÓŁOWE`,
+        s3Meta: `KONCEPCJE, ARCHITEKTURA I PORTALE`,
+        s3Title: `3. Szczegółowe profile czterech projektów`,
+        s3Standfirst: `Sformułowane koncepcje i gotowe struktury do włączenia uczelni, szkół oraz przedsiębiorstw`,
+        projects: [
+          {
+            id: `wtim`,
+            category: `chem`,
+            index: `3.1`,
+            name: `WTiM — Water Treatment in the Middle (RBT_WaterChem)`,
+            subtitle: `Inicjatywa „Polytechnic Chemistry” · Uzdatnianie wody jako rdzeń technologiczny`,
+            framework: `Erasmus+ EMDM, KA220-HED, KA2 CBHE`,
+            scope: `120 ECTS (2 lata) · 60 ECTS (1. rok KA220-HED)`,
+            techChips: [`DWSIM`, `BPMN (Flowable / YAWL)`, `IONiC VIPEr (ACS)`, `Hermes Agent`, `Professor-to-Program`],
+            portal: `active4th.github.io/WTiM/`,
+            shortFocus: `Uzdatnianie wody jako integrujący rdzeń badań i produkcji odczynników oraz materiałów do tego celu`,
+            paragraphs: [
+              `Projekt WTiM, opracowany w ramach inicjatywy „Polytechnic Chemistry”, przezwycięża fragmentację dyscyplin chemicznych dzięki jednemu rdzeniowi technologicznemu — procesom uzdatniania i oczyszczania wody. Wszystkie składniki chemiczne rozpatrywane są w wyraźnym podziale inżynierskim na odczynniki zużywalne oraz materiały trwałe w kontekście chemii organicznej, nieorganicznej i polimerów, elektrochemii oraz chemii kompozytów.`,
+              `Dwuletni program magisterski (120 ECTS, albo 60 ECTS dla pierwszego roku w ramach KA220-HED) łączy uniwersalny pierwszy rok badania materiałów i odczynników z późniejszą specjalizacją i mobilnością kredytową. Od pierwszego semestru studenci uczestniczą w badaniach laboratoryjnych i projektowaniu przemysłowych schematów produkcji, korzystając ze środowiska DWSIM, orkiestracji BPMN (Flowable / YAWL) i agentowej transformacji prac naukowych („Professor-to-Program”).`
+            ],
+            extraType: `wtim`,
+            extraTitle: `Inżynierski podział komponentów uzdatniania wody`,
+            extraLeftTitle: `Odczynniki zużywalne`,
+            extraLeftText: `Koagulanty, flokulanty, środki powierzchniowo czynne, inhibitory osadów i korozji.`,
+            extraRightTitle: `Materiały trwałe`,
+            extraRightText: `Membrany odwróconej osmozy i nanofiltracji, żywice jonowymienne i materiały kompozytowe.`
+          },
+          {
+            id: `aivp`,
+            category: `digital`,
+            index: `3.2`,
+            name: `AI-VP-Chem — Virtual Productions (AI-ChemEDU)`,
+            subtitle: `Inżynieria chemiczna · Automatyzacja (APCS) · Cyberbezpieczeństwo / IT`,
+            framework: `Erasmus+ KA220-HED`,
+            scope: `36 miesięcy · 400 tys. euro · 120 / 60 ECTS`,
+            techChips: [`DWSIM v10+`, `CAPE-OPEN`, `OPC UA / Web SCADA`, `Python ML`, `Actix Web / Rust`, `YAWL / Flowable`, `OpenSpec`],
+            portal: `active4th.github.io/VirtualProductions/`,
+            shortFocus: `Interdyscyplinarne połączenie inżynierii chemicznej, systemów APCS oraz cyberbezpieczeństwa / IT na potrzeby cyfrowego modelowania zakładów`,
+            paragraphs: [
+              `Projekt AI-VP-Chem / Virtual Productions (Erasmus+ KA220-HED, 36 miesięcy, budżet 400 tys. euro) usuwa tradycyjną izolację akademicką między inżynierią chemiczną, automatyzacją procesów technologicznych (APCS) oraz technologiami informacyjnymi i bezpieczeństwem. Środowisko edukacyjno-technologiczne opiera się na 5-blokowej architekturze chmurowej.`,
+              `Model kształcenia obejmuje 4-semestralny program podwójnych dyplomów (120 ECTS, 60 dla KA220-HED) ze wspólnym pierwszym rokiem i specjalizacją na drugim roku w trzech ścieżkach: inżynieria chemiczna, automatyzacja procesów i bezpieczeństwo systemów informacyjnych. Rdzeniem infrastrukturalnym jest Międzywydziałowe Laboratorium Virtual Productions (Open Source), a współpraca z wiodącymi przedsiębiorstwami Ukrainy („Kyivteploenergo”, „Rivneazot”) zapewnia pracę na rzeczywistych danych dla kształcenia specjalistów „w kształcie litery T” dla Przemysłu 4.0/5.0.`
+            ],
+            extraType: `aivp`,
+            extraTitle: `Interaktywna 5-blokowa architektura chmurowa`,
+            blocks: [
+              { short: `01 · DWSIM`, title: `1. Modelowanie fizykochemiczne`, desc: `Cyfrowe bliźniaki reaktorów i schematów technologicznych oparte na DWSIM (v10+) oraz standardach CAPE-OPEN.` },
+              { short: `02 · SCADA`, title: `2. Emulacja sterowania SCADA`, desc: `Obwody automatycznej regulacji (PID/MPC), symulatory dla operatorów oraz strumieniowa transmisja danych przez OPC UA / Web SCADA.` },
+              { short: `03 · ML API`, title: `3. Optymalizacja procesów ML`, desc: `Algorytmy uczenia maszynowego i sieci neuronowe do optymalizacji reżimów technologicznych przez Python API.` },
+              { short: `04 · Dashboards`, title: `4. Panele oparte na rolach`, desc: `Interfejsy chmurowe do współpracy w czasie rzeczywistym specjalistów różnych profili (oraz ekologów i ekonomistów).` },
+              { short: `05 · Security`, title: `5. Cyberbezpieczeństwo i mikrousługi`, desc: `Ochrona wymiany danych między blokami oraz orkiestracja BPMN (YAWL / Flowable) lub SDD (OpenSpec / BMad Method) na backendzie Actix Web / Rust.` }
+            ]
+          },
+          {
+            id: `ecosolver`,
+            category: `eco`,
+            index: `3.3`,
+            name: `EcoSolver — Interdyscyplinarna ekologia miejska i efektywność energetyczna`,
+            subtitle: `Technologia chemiczna · Biotechnologia · Ciepłownictwo`,
+            framework: `Erasmus+ KA220-HED`,
+            scope: `36 miesięcy · 400 tys. euro · 60 ECTS rdzeń / 120 ECTS podwójny dyplom`,
+            techChips: [`Symulatory SCADA`, `Orange Data Mining`, `PyCaret`, `Szkolenia VR BHP`, `Waste-to-Energy`, `WWTP`],
+            portal: `active4th.github.io/EcoSolver/`,
+            shortFocus: `Synergia technologii chemicznej, biotechnologii i ciepłownictwa na bazie kluczowych obiektów ekologicznych miejskiej infrastruktury`,
+            paragraphs: [
+              `Projekt EcoSolver realizuje przejście od „biurokratycznej ekologii” do systemowej modernizacji inżynieryjnej infrastruktury miejskiej. Łączy WTiM (RBE i cyfrowe modelowanie badań) oraz Virtual Productions (cyfrowe modelowanie inżynierii), integrując trzy odrębne dotąd dziedziny wokół dwóch rzeczywistych obiektów miejskich: spalarni odpadów z odzyskiem energii (Waste-to-Energy) oraz miejskich oczyszczalni ścieków (WWTP).`,
+              `Proces kształcenia łączy pedagogikę RBE, komputerowe symulatory aparatury analitycznej i SCADA, wizualną analizę danych i uczenie maszynowe na archiwach produkcyjnych (Orange Data Mining, PyCaret) oraz symulatory VR z bezpieczeństwa przemysłowego. Architektura akademicka obejmuje 60 ECTS wspólnego rdzenia na 1. roku studiów magisterskich, 120 ECTS w ramach podwójnych dyplomów oraz perspektywę przeniesienia macierzy na 3–4 rok studiów licencjackich.`
+            ],
+            extraType: `eco`,
+            extraTitle: `Trójdyscyplinarna synergia w obiektach WtE i WWTP`,
+            triad: [
+              { title: `Ciepłownictwo`, desc: `Termodynamika kotłów i kogeneracja parowo-turbinowa dla odzysku energii cieplnej i elektrycznej.` },
+              { title: `Inżynieria chemiczna`, desc: `Wieloetapowe katalityczne oczyszczanie spalin z dioksyn i NOx według norm UE (doświadczenia Skandynawii i Szwajcarii w granicach miast).` },
+              { title: `Biotechnologia`, desc: `Fermentacja beztlenowa w komorach fermentacyjnych z wytwarzaniem biogazu i biologiczna obróbka odcieków.` }
+            ]
+          },
+          {
+            id: `superman`,
+            category: `universal`,
+            index: `3.4`,
+            name: `SuperMAN — Uniwersalny potok RBE`,
+            subtitle: `Uniwersalny odpowiednik metodyczny WTiM dla 8 branż przemysłu`,
+            framework: `Erasmus+ (KA1, KA2, KA220-HED, SCH, ADU), Open Access`,
+            scope: `Sieć MAN i szkół wyższych · 8 kierunków`,
+            techChips: [`3-poziomowy algorytm źródeł`, `DigChem4th`, `NotebookLM`, `AI Studio`, `Stitch`, `Antigravity`],
+            portal: `active4th.github.io/SuperMAN/`,
+            shortFocus: `Uniwersalny odpowiednik metodyczny WTiM dla 8 branż przemysłu`,
+            paragraphs: [
+              `Jeżeli WTiM jest podejściem wyspecjalizowanym w uzdatnianiu wody, to SuperMAN jest jego pełnym uniwersalnym odpowiednikiem metodycznym dla dowolnej katedry laboratoryjno-badawczej w 8 kierunkach: chemia, inżynieria chemiczna, biotechnologia, technologie żywności, rolnictwo i agronomia, farmacja, ekologia oraz materiałoznawstwo.`,
+              `Pole analityczne DigChem4th digitalizuje fizykochemiczne metody badań (spektrofotometrię, chromatografię, rentgenografię itd.), a stos Google (NotebookLM, AI Studio, Stitch, Antigravity) automatyzuje tworzenie glosariuszy, symulatorów metodyk i testów ze zmniejszonym ryzykiem halucynacji. Potok edukacyjno-wydawniczy prowadzi od minikursów do monografii katedralnej i podręcznika nowej generacji.`
+            ],
+            extraType: `super`,
+            extraTitle: `3-poziomowy algorytm źródeł i 8 branż`,
+            levels: [
+              { title: `Poziom 1`, desc: `Autorskie patenty i artykuły naukowe katedry` },
+              { title: `Poziom 2`, desc: `Klasyczne prace fundamentalne danej dziedziny` },
+              { title: `Poziom 3`, desc: `Współczesne badania międzynarodowe (Web of Science / Scopus)` }
+            ],
+            sectors: [`Chemia`, `Inżynieria chemiczna`, `Biotechnologia`, `Technologie żywności`, `Rolnictwo i agronomia`, `Farmacja`, `Ekologia`, `Materiałoznawstwo`]
+          }
+        ],
+        s4Pill: `ZAPROSZENIE DO WSPÓŁPRACY`,
+        s4Meta: `MAPA DROGOWA I FORMY UCZESTNICTWA`,
+        s4Title: `4. Zaproszenie do współpracy i mapa drogowa partnerstwa`,
+        s4Standfirst: `Zgodność z priorytetami UE oraz otwartość na wymiany akademickie i transfer technologii w Europie i poza nią`,
+        euPrograms: [`Erasmus+ KA1`, `KA2`, `KA220-HED`, `EMDM`, `KA2 CBHE`, `SCH`, `ADU`, `Horyzont Europa`, `Europejski Zielony Ład`],
+        roadmap: [
+          { num: `ETAP 01`, title: `Audyt i prototypowanie`, desc: `Adaptacja artykułów i patentów metodyką RBT (z wykorzystaniem AI), tworzenie pierwszych kursów zdalnych i pilotażowych cyfrowych bliźniaków.` },
+          { num: `ETAP 02`, title: `Tworzenie sieci`, desc: `Uruchomienie społeczności Total Science z udziałem nauczycieli przedmiotów przyrodniczych, organizacja konkursów RBE oraz przygotowanie monografii katedralnych.` },
+          { num: `ETAP 03`, title: `Skalowanie`, desc: `Uruchomienie wspólnych programów licencjackich i magisterskich (w tym podwójnych dyplomów), wydawanie podręczników nowej generacji i pozyskanie partnerów przemysłowych.` }
+        ],
+        formatsTitle: `Formy uczestnictwa partnerów`,
+        formatsStandfirst: `Od lokalnego kursu pilotażowego po przewodzenie międzynarodowemu konsorcjum grantowemu`,
+        partners: [
+          {
+            badge: `SZKOŁY WYŻSZE I INSTYTUTY`,
+            title: `Uczelnie i instytuty badawcze`,
+            desc: `Wejście do konsorcjów Erasmus+, wspólne promotorstwo magistrantów i doktorantów, wymiana wykładowców oraz otwarty dostęp do modułów dydaktycznych.`,
+            bullets: [
+              `WP-A: projektowanie planów studiów i programów 60/120 ECTS`,
+              `WP-B: hub cyfrowy, symulatory, narzędzia ML i VR`,
+              `WP-C: mobilność akademicka i zapewnianie jakości`
+            ]
+          },
+          {
+            badge: `SZKOŁY, LICEA I MAN`,
+            title: `Szkoły, licea profilowane i ośrodki MAN`,
+            desc: `Uruchamianie kół naukowych Total Science oraz adaptacja nauczycieli przedmiotów przyrodniczych do roli międzynarodowych współbadaczy.`,
+            bullets: [
+              `Wczesne włączanie uczniów w bezpieczne eksperymenty`,
+              `Udział w rzeczywistych badaniach katedr uniwersyteckich`,
+              `Ścieżka do konkursów Małej Akademii Nauk (MAN)`
+            ]
+          },
+          {
+            badge: `PRZEMYSŁ I R&D`,
+            title: `Przedsiębiorstwa przemysłowe i firmy R&D`,
+            desc: `Udostępnianie rzeczywistych przypadków technologicznych i archiwów produkcyjnych do optymalizacji ML oraz wspólne projekty badawcze.`,
+            bullets: [
+              `Obszary: uzdatnianie wody, Waste-to-Energy, WWTP, chemia, automatyzacja`,
+              `Pozyskiwanie absolwentów z przygotowaniem „w kształcie litery T”`,
+              `Organizacja ukierunkowanego przeszkalania kadr w razie potrzeby`
+            ]
+          }
+        ],
+        s5Pill: `BEZPOŚREDNIE KONTAKTY`,
+        s5Meta: `KOORDYNATOR I AUTOR INICJATYWY`,
+        s5Title: `Omówienie formatu współpracy lub uzyskanie dokumentacji grantowej`,
+        s5Intro: `W celu omówienia formatu współpracy, zorganizowania spotkania online lub uzyskania dokumentacji grantowej prosimy o kontakt bezpośrednio z koordynatorem (autorem) inicjatywy:`,
+        coordinatorName: `doc. Serhii Kontsevoi`,
+        coordinatorOrg: `Politechnika Kijowska im. Igora Sikorskiego (Koordynator i autor Active4th)`,
+        contacts: [
+          { type: `E-mail`, val: `kontsevoi.serhii@edu.kpi.ua`, copyVal: `kontsevoi.serhii@edu.kpi.ua` },
+          { type: `Telegram`, val: `@serkon157 (t.me/serkon157)`, copyVal: `t.me/serkon157` },
+          { type: `LinkedIn`, val: `linkedin.com/in/SerKon157`, copyVal: `linkedin.com/in/SerKon157` },
+          { type: `Społeczność Facebook Active4th`, val: `facebook.com/groups/1142483138752798`, copyVal: `facebook.com/groups/1142483138752798` },
+          { type: `Społeczność Facebook WTiM`, val: `facebook.com/groups/853644870520442`, copyVal: `facebook.com/groups/853644870520442` }
+        ],
+        disclaimerLabel: `Zastrzeżenie prawne`,
+        disclaimerText: `Ekosystem Active4th oraz przedstawione inicjatywy projektowe są zgodne z priorytetami Erasmus+ (KA220-HED), Horyzontu Europa i Europejskiego Zielonego Ładu. Poglądy i koncepcje edukacyjne odzwierciedlają stanowisko autorów inicjatywy i niekoniecznie stanowią oficjalne stanowisko Unii Europejskiej ani Europejskiej Agencji Wykonawczej ds. Edukacji i Kultury (EACEA).`
+      },
+
+      eo: {
+        heroPill: `DOSIERO DE LA INICIATO`,
+        heroMeta: `ACTIVE FORCE ECOSYSTEM · ERASMUS+ · HORIZONTO EŬROPO · EŬROPA VERDA INTERKONSENTO`,
+        heroTitle: `Active4th (Active Force Ecosystem)`,
+        heroStandfirst: `Internacia eduka kaj scienca ekosistemo kaj kvar kunlaboraj projektoj`,
+        heroMission: `Misio de la iniciato: venki la krizon de STEM-edukado kaj la fragmentiĝon de disciplinoj per unuigo de lernejo, universitato kaj industrio tra scienca esplorado (RBE = RBT + RBL) kaj agenta artefarita inteligento.`,
+        heroPortalLabel: `Ĉefa retportalo de la ekosistemo`,
+        heroPortalNote: `Prezentoj, dokumentoj kaj videomaterialoj troviĝas en la ekosistema portalo kaj rekte en la portaloj de ĉiu projekto.`,
+        figures: [
+          { label: `Projektoj de ekosistemo`, value: `4`, note: `WTiM · AI-VP-Chem · EcoSolver · SuperMAN` },
+          { label: `Akademia arkitekturo`, value: `60 / 120`, note: `ECTS (kerno KA220-HED / duobla diplomo)` },
+          { label: `Subvencia buĝeto`, value: `€400k`, note: `36 monatoj (AI-VP-Chem kaj EcoSolver)` },
+          { label: `Tutmonda distribuo`, value: `20+`, note: `lingvoj per aŭtomata AI-dublado ĉe YouTube` }
+        ],
+        s1Pill: `PEDAGOGIO KAJ AI-MOTORO`,
+        s1Meta: `RBE = RBT + RBL · SPECIFICATION-DRIVEN DEVELOPMENT`,
+        s1Title: `1. Pri la iniciato Active4th: filozofio, pedagogio kaj teknologia motoro`,
+        s1Standfirst: `Daŭra esplorvojo anstataŭ lernolibroj-“manlibroj”, burokratiĝo kaj disiĝo disde viva esplorado`,
+        s1Intro: `La moderna naturscienca kaj inĝeniera edukado alfrontas burokratiĝon, malaktualan materialan bazon kaj disiĝon de teorio disde viva esplorado. Active4th forigas tiujn barojn, konstruante daŭran esplorvojon de la lerneja benko ĝis industria R&D.`,
+        s1Track: [
+          { num: `VOJO 01`, title: `Lernejoj kaj MAN de Ukrainio`, desc: `Unuaj paŝoj en lernejaj sciencaj rondoj kaj la Malgranda Akademio de Sciencoj (MAN), sekuraj eksperimentoj kaj partopreno en universitataj projektoj.` },
+          { num: `VOJO 02`, title: `Universitato: Bakalaŭro · Magistro · PhD`, desc: `Esplora laboro ekde la unua semestro, projektado de produktadaj skemoj, duoblaj diplomoj 60/120 ECTS kaj kredita movebleco.` },
+          { num: `VOJO 03`, title: `Kluboj Total Science`, desc: `Malfermaj sciencaj kluboj por homoj de ĉiu aĝo, kunigantaj instruistojn-moderigantojn, esploristojn kaj industrion.` }
+        ],
+        s1Pillars: [
+          { tag: `RBT`, title: `Research-Based Teaching`, text: `Instruado surbaze de realaj sciencaj artikoloj, patentoj kaj atingoj de partneraj universitatoj, kaj de adaptitaj lernmaterialoj similaj al la komunumo IONiC VIPEr (ACS).` },
+          { tag: `RBL`, title: `Research-Based Learning`, text: `Subjekta esplora laboro de lernantoj ekde la unua semestro de studado aŭ ekde la lerneja benko anstataŭ pasiva lernado el manlibroj.` },
+          { tag: `MENTORS`, title: `Instruistoj kaj lektoroj de nova tipo`, text: `Lerneja instruisto fariĝas kunesploristo kaj moderiganto, kiu inkluzivas lernantojn en universitatajn projektojn, dum lektoro transiras al la rolo de strategia mentoro.` },
+          { tag: `AI + SDD`, title: `AI kiel “biciklo por la menso”`, text: `Laŭ la tezo de Steve Jobs, agenta inĝenierado kaj Specification-Driven Development (SDD) ebligas al fakuloj mem krei programaron, simulilojn kaj ciferecajn kursojn sen profesiaj programistoj.` }
+        ],
+        s1StackTitle: `Teknologia stako de la ekosistemo Active4th`,
+        s1Stack: [
+          { name: `Google AI Studio`, role: `Rapida prototipado de kursoj kaj interfacoj` },
+          { name: `Antigravity + Stitch + OpenSpec`, role: `SDD-disvolvo de specialigita programaro kaj simuliloj` },
+          { name: `NotebookLM`, role: `Adaptado de sciencaj artikoloj sur kontrolita fontbazo` },
+          { name: `Agentoj Hermes kaj Pi`, role: `Agenta orkestrado kaj transformo “Professor-to-Program”` },
+          { name: `YouTube AI Dubbing`, role: `Tutmonda distribuo de lerna enhavo en pli ol 20 lingvoj` }
+        ],
+        s2Pill: `KOMPARA MATRICO`,
+        s2Meta: `MALFERMA AL INTERNACIA PARTNERECO`,
+        s2Title: `2. Kompara superrigardo de la kvar projektoj de la ekosistemo`,
+        s2Standfirst: `Kvar interligitaj projektoj solvantaj konkretajn inĝenierajn, branĉajn aŭ metodologiajn taskojn`,
+        tableHeaders: [`Projekto`, `Fakkerno kaj fokuso`, `Subvencia kadro kaj amplekso`, `Ŝlosilaj teknologioj kaj metodoj`, `Projekta portalo`],
+        diagramTitle: `Arkitekturo de sinergio inter la projektoj Active4th`,
+        diagramNodes: {
+          core: `Active4th · RBE = RBT + RBL`,
+          wtimTitle: `WTiM (RBT_WaterChem)`,
+          wtimSub: `Esplora RBE + Akvopreparado`,
+          aivpTitle: `AI-VP-Chem (Virtual Productions)`,
+          aivpSub: `5-bloka cifereca ĝemelo + SCADA/ML`,
+          ecoTitle: `EcoSolver`,
+          ecoSub: `Sinergio WTiM + AI-VP-Chem: WtE kaj WWTP`,
+          superTitle: `SuperMAN (+ DigChem4th)`,
+          superSub: `Universala RBE-konvejoro por 8 branĉoj`
+        },
+        s3Pill: `DETALAJ PROFILOJ`,
+        s3Meta: `KONCEPTOJ, ARKITEKTURO KAJ PORTALOJ`,
+        s3Title: `3. Detalaj profiloj de la kvar projektoj`,
+        s3Standfirst: `Formitaj konceptoj kaj pretaj strukturoj por altiri universitatojn, lernejojn kaj entreprenojn`,
+        projects: [
+          {
+            id: `wtim`,
+            category: `chem`,
+            index: `3.1`,
+            name: `WTiM — Water Treatment in the Middle (RBT_WaterChem)`,
+            subtitle: `Iniciato “Polytechnic Chemistry” · Akvopreparado kiel teknologia kerno`,
+            framework: `Erasmus+ EMDM, KA220-HED, KA2 CBHE`,
+            scope: `120 ECTS (2 jaroj) · 60 ECTS (1-a jaro KA220-HED)`,
+            techChips: [`DWSIM`, `BPMN (Flowable / YAWL)`, `IONiC VIPEr (ACS)`, `Hermes Agent`, `Professor-to-Program`],
+            portal: `active4th.github.io/WTiM/`,
+            shortFocus: `Akvopreparado kiel integra kerno por esplorado kaj produktado de reakciiloj kaj materialoj por ĝi`,
+            paragraphs: [
+              `La projekto WTiM, evoluigita en la kadro de “Polytechnic Chemistry”, venkas la fragmentiĝon de kemiaj disciplinoj per unu teknologia kerno — la procezoj de akvopreparado kaj akvopurigado. Ĉiuj kemiaj komponantoj estas konsiderataj en klara inĝeniera dividiĝo en konsumeblajn reakciilojn kaj longdaŭrajn materialojn en la kunteksto de organika, neorganika kaj polimera kemio, elektrokemio kaj kemio de kompozitoj.`,
+              `La dujara magistra programo (120 ECTS, aŭ 60 ECTS por la unua jaro en KA220-HED) kombinas universalan unuan jaron de esplorado kun posta specialiĝo kaj kredita movebleco. Ekde la unua semestro studentoj partoprenas en laboratoriaj provoj kaj projektado de industriaj skemoj, uzante DWSIM, BPMN-orkestradon (Flowable / YAWL) kaj agentan transformon de sciencaj verkoj (“Professor-to-Program”).`
+            ],
+            extraType: `wtim`,
+            extraTitle: `Inĝeniera dividiĝo de akvopreparaj komponantoj`,
+            extraLeftTitle: `Konsumeblaj reakciiloj`,
+            extraLeftText: `Koagulantoj, flokulantoj, surfaktantoj, inhibitoroj de inkrustiĝo kaj korodo.`,
+            extraRightTitle: `Longdaŭraj materialoj`,
+            extraRightText: `Membranoj de inversa osmozo kaj nanofiltrado, jonŝanĝaj rezinoj kaj kompozitoj.`
+          },
+          {
+            id: `aivp`,
+            category: `digital`,
+            index: `3.2`,
+            name: `AI-VP-Chem — Virtual Productions (AI-ChemEDU)`,
+            subtitle: `Kemia inĝenierado · Aŭtomatigo (APCS) · Kibersekureco / IT`,
+            framework: `Erasmus+ KA220-HED`,
+            scope: `36 monatoj · €400 mil · 120 / 60 ECTS`,
+            techChips: [`DWSIM v10+`, `CAPE-OPEN`, `OPC UA / Web SCADA`, `Python ML`, `Actix Web / Rust`, `YAWL / Flowable`, `OpenSpec`],
+            portal: `active4th.github.io/VirtualProductions/`,
+            shortFocus: `Interfaka kunigo de kemia inĝenierado, sistemoj APCS kaj kibersekureco / IT por cifereca modelado de produktejoj`,
+            paragraphs: [
+              `La projekto AI-VP-Chem / Virtual Productions (Erasmus+ KA220-HED, 36 monatoj, buĝeto 400 mil eŭroj) forigas la tradician akademian izoliĝon inter kemia inĝenierado, aŭtomatigo de teknologiaj procezoj (APCS) kaj informa teknologio kaj sekureco. La eduka medio baziĝas sur 5-bloka nuba arkitekturo.`,
+              `La eduka modelo ampleksas 4-semestran programon de duoblaj diplomoj (120 ECTS, 60 por KA220-HED) kun komuna unua jaro kaj specialiĝo en la dua jaro laŭ tri trakoj: kemia inĝenierado, aŭtomatigo de procezoj kaj sekureco de informaj sistemoj. Infrastruktura kerno estas la Interfakultata Laboratorio Virtual Productions (Open Source), kaj kunlaboro kun “Kyivteploenergo” kaj “Rivneazot” certigas laboron kun realaj datumoj por “T-formaj” fakuloj de Industrio 4.0/5.0.`
+            ],
+            extraType: `aivp`,
+            extraTitle: `Interaga 5-bloka nuba arkitekturo`,
+            blocks: [
+              { short: `01 · DWSIM`, title: `1. Fizikokemia modelado`, desc: `Ciferecaj ĝemeloj de reaktoroj kaj skemoj surbaze de DWSIM (v10+) kaj la normoj CAPE-OPEN.` },
+              { short: `02 · SCADA`, title: `2. Emulado de SCADA-regado`, desc: `Cirkvitoj de aŭtomata reguligo (PID/MPC), trejniloj por operatoroj kaj datuma translokado per OPC UA / Web SCADA.` },
+              { short: `03 · ML API`, title: `3. ML-optimumigo de procezoj`, desc: `Maŝinlernadaj algoritmoj kaj neŭralaj retoj por optimumigo de teknologiaj reĝimoj per Python API.` },
+              { short: `04 · Dashboards`, title: `4. Rolbazitaj retpaneloj`, desc: `Nubaj interfacoj por reeltempa kunlaboro de fakuloj de diversaj profiloj (plus ekologoj kaj ekonomistoj).` },
+              { short: `05 · Security`, title: `5. Kibersekureco kaj mikroservoj`, desc: `Protekto de datumŝanĝo kaj orkestrado per BPMN (YAWL / Flowable) aŭ SDD (OpenSpec / BMad Method) sur Actix Web / Rust.` }
+            ]
+          },
+          {
+            id: `ecosolver`,
+            category: `eco`,
+            index: `3.3`,
+            name: `EcoSolver — Interfaka urba ekologio kaj energiefikeco`,
+            subtitle: `Kemia teknologio · Bioteknologio · Varmoenergetiko`,
+            framework: `Erasmus+ KA220-HED`,
+            scope: `36 monatoj · €400 mil · 60 ECTS kerno / 120 ECTS duobla diplomo`,
+            techChips: [`SCADA-simuliloj`, `Orange Data Mining`, `PyCaret`, `VR-sekureco`, `Waste-to-Energy`, `WWTP`],
+            portal: `active4th.github.io/EcoSolver/`,
+            shortFocus: `Sinergio de kemia teknologio, bioteknologio kaj varmoenergetiko surbaze de ŝlosilaj ekologiaj objektoj de urba infrastrukturo`,
+            paragraphs: [
+              `La projekto EcoSolver efektivigas transiron de “burokrata ekologio” al sistema inĝeniera modernigo de urba infrastrukturo. Ĝi kunigas WTiM (RBE kaj cifereca modelado de esplorado) kaj Virtual Productions (cifereca modelado de inĝenierado), unuigante tri historie apartajn fakojn ĉirkaŭ du realaj urbaj objektoj: rubbrulejoj kun energireakiro (Waste-to-Energy) kaj urbaj kloakakvaj purigejoj (WWTP).`,
+              `La eduka procezo kombinas RBE-pedagogion, komputilajn simulilojn de analiza aparataro kaj SCADA, vidan analizon de datumoj kaj maŝinlernadon sur realaj arkivoj (Orange Data Mining, PyCaret) kaj VR-trejnilojn pri industria sekureco. La akademia arkitekturo antaŭvidas 60 ECTS de komuna kerno en la unua magistra jaro, 120 ECTS por duoblaj diplomoj kaj perspektivon por la 3-a kaj 4-a jaroj de bakalaŭro.`
+            ],
+            extraType: `eco`,
+            extraTitle: `Tridimensia inĝeniera sinergio ĉe WtE kaj WWTP`,
+            triad: [
+              { title: `Varmoenergetiko`, desc: `Termodinamiko de kaldronoj kaj vaporturbina kogenerado por urba energireakiro.` },
+              { title: `Kemia inĝenierado`, desc: `Plurgrada kataliza gasopurigado de dioksinoj kaj NOx laŭ normoj de EU (sperto de Skandinavio kaj Svislando ene de urboj).` },
+              { title: `Bioteknologio`, desc: `Anaeroba fermentado en metantankoj kun generado de biogaso kaj biologia traktado de filtrato.` }
+            ]
+          },
+          {
+            id: `superman`,
+            category: `universal`,
+            index: `3.4`,
+            name: `SuperMAN — Universala RBE-konvejoro`,
+            subtitle: `Universala metodologia analogo de WTiM por 8 industriaj branĉoj`,
+            framework: `Erasmus+ (KA1, KA2, KA220-HED, SCH, ADU), Open Access`,
+            scope: `Reto de MAN kaj altlernejoj · 8 direktoj`,
+            techChips: [`3-nivela algoritmo de fontoj`, `DigChem4th`, `NotebookLM`, `AI Studio`, `Stitch`, `Antigravity`],
+            portal: `active4th.github.io/SuperMAN/`,
+            shortFocus: `Universala metodologia analogo de WTiM por 8 industriaj branĉoj`,
+            paragraphs: [
+              `Se WTiM estas specialigita aliro al akvopreparado, SuperMAN estas ĝia plena universala metodologia analogo por ajna laboratoria-esplora katedro en 8 direktoj: kemio, kemia inĝenierado, bioteknologio, nutraĵaj teknologioj, agrikulturo kaj agronomio, farmacio, ekologio kaj materialscienco.`,
+              `La analiza kampo DigChem4th ciferecigas fizikokemiajn esplormetodojn (spektrofotometrion, kromatografion, rentgenografion), kaj la stako Google (NotebookLM, AI Studio, Stitch, Antigravity) aŭtomatigas kreadon de interagaj glosaroj, simuliloj kaj testoj kun malpliigita risko de halucinoj. La eduka-eldona konvejoro kondukas de mini-kursoj al kolektiva katedra monografio kaj lernolibro de nova generacio.`
+            ],
+            extraType: `super`,
+            extraTitle: `3-nivela algoritmo de fontoj kaj 8 branĉoj`,
+            levels: [
+              { title: `Nivelo 1`, desc: `Aŭtoraj patentoj kaj sciencaj artikoloj de la katedro` },
+              { title: `Nivelo 2`, desc: `Klasikaj fundamentaj verkoj en la fako` },
+              { title: `Nivelo 3`, desc: `Modernaj internaciaj esploroj (Web of Science / Scopus)` }
+            ],
+            sectors: [`Kemio`, `Kemia inĝenierado`, `Bioteknologio`, `Nutraĵaj teknologioj`, `Agrikulturo`, `Farmacio`, `Ekologio`, `Materialscienco`]
+          }
+        ],
+        s4Pill: `INVITO AL KUNLABORO`,
+        s4Meta: `VOJMAPO KAJ FORMOJ DE PARTOPRENO`,
+        s4Title: `4. Invito al kunlaboro kaj vojmapo de partnereco`,
+        s4Standfirst: `Akordigita kun prioritatoj de EU kaj malferma al akademiaj interŝanĝoj kaj teknologia transdono tutmonde`,
+        euPrograms: [`Erasmus+ KA1`, `KA2`, `KA220-HED`, `EMDM`, `KA2 CBHE`, `SCH`, `ADU`, `Horizonto Eŭropo`, `Eŭropa Verda Interkonsento`],
+        roadmap: [
+          { num: `ETAPO 01`, title: `Aŭdito kaj prototipado`, desc: `Adaptado de artikoloj kaj patentoj laŭ la metodo RBT (kun uzo de AI), kreado de la unuaj distancaj kursoj kaj pilotaj ciferecaj ĝemeloj.` },
+          { num: `ETAPO 02`, title: `Formado de reto`, desc: `Lanĉo de komunumoj Total Science kun partopreno de instruistoj de naturscienco, okazigo de RBE-konkursoj kaj preparado de katedraj monografioj.` },
+          { num: `ETAPO 03`, title: `Skaligo`, desc: `Lanĉo de komunaj edukaj programoj de bakalaŭra kaj magistra niveloj (inkluzive de duoblaj diplomoj), eldonado de lernolibroj de nova generacio kaj altiro de industriaj partneroj.` }
+        ],
+        formatsTitle: `Formoj de partopreno por partneroj`,
+        formatsStandfirst: `De loka pilota kurso ĝis gvidado de internacia subvencia konsorcio`,
+        partners: [
+          {
+            badge: `ALTLERNEJOJ KAJ INSTITUTOJ`,
+            title: `Altlernejoj kaj sciencaj institutoj`,
+            desc: `Aliĝo al konsorcioj de Erasmus+, komuna scienca gvidado de magistrantoj kaj doktorantoj, interŝanĝo de lektoroj kaj malferma aliro al lernmoduloj.`,
+            bullets: [
+              `WP-A: dezajno de studplanoj kaj programoj 60/120 ECTS`,
+              `WP-B: cifereca nabo, simuliloj, ML kaj VR-trejniloj`,
+              `WP-C: akademia movebleco kaj kvalito-certigo`
+            ]
+          },
+          {
+            badge: `LERNEJOJ, LICEOJ KAJ MAN`,
+            title: `Lernejoj, profilaj liceoj kaj MAN-ĉeloj`,
+            desc: `Lanĉo de sciencaj kluboj Total Science kaj adaptado de instruistoj al la rolo de internaciaj kunesploristoj kaj moderigantoj.`,
+            bullets: [
+              `Frua inkluzivo de lernantoj en sekurajn eksperimentojn`,
+              `Partopreno en realaj katedraj esploroj de universitatoj`,
+              `Rekta vojo al konkursoj de MAN`
+            ]
+          },
+          {
+            badge: `INDUSTRIO KAJ R&D`,
+            title: `Industriaj entreprenoj kaj R&D-kompanioj`,
+            desc: `Disponigo de realaj teknologiaj kazoj kaj produktadaj arkivoj por ML-optimumigo kaj partopreno en komunaj esploroj.`,
+            bullets: [
+              `Kampoj: akvopreparado, Waste-to-Energy, WWTP, kemio, aŭtomatigo`,
+              `Varbado de diplomitoj kun “T-forma” inĝeniera-cifereca preparo`,
+              `Organizado de celita reeduko laŭ bezono`
+            ]
+          }
+        ],
+        s5Pill: `REKTAJ KONTAKTOJ`,
+        s5Meta: `KOORDINATORO KAJ AŬTORO DE LA INICIATO`,
+        s5Title: `Pridiskuti kunlaboron aŭ ricevi subvencian dokumentaron`,
+        s5Intro: `Por pridiskuti la formaton de kunlaboro, organizi interretan renkontiĝon aŭ ricevi subvencian dokumentaron, kontaktu rekte la koordinatoron (aŭtoron) de la iniciato:`,
+        coordinatorName: `docento Serhii Kontsevoi`,
+        coordinatorOrg: `Kijiva Politekna Instituto «Igor Sikorsky» (Koordinatoro de Active4th)`,
+        contacts: [
+          { type: `Retpoŝto`, val: `kontsevoi.serhii@edu.kpi.ua`, copyVal: `kontsevoi.serhii@edu.kpi.ua` },
+          { type: `Telegram`, val: `@serkon157 (t.me/serkon157)`, copyVal: `t.me/serkon157` },
+          { type: `LinkedIn`, val: `linkedin.com/in/SerKon157`, copyVal: `linkedin.com/in/SerKon157` },
+          { type: `Komunumo Facebook Active4th`, val: `facebook.com/groups/1142483138752798`, copyVal: `facebook.com/groups/1142483138752798` },
+          { type: `Komunumo Facebook WTiM`, val: `facebook.com/groups/853644870520442`, copyVal: `facebook.com/groups/853644870520442` }
+        ],
+        disclaimerLabel: `Jura rezervo`,
+        disclaimerText: `La ekosistemo Active4th kaj la prezentitaj projektaj iniciatoj akordas kun la prioritatoj de Erasmus+ (KA220-HED), Horizonto Eŭropo kaj la Eŭropa Verda Interkonsento. La opinioj kaj edukaj konceptoj reflektas la pozicion de la aŭtoroj de la iniciato kaj ne nepre estas la oficiala pozicio de la Eŭropa Unio aŭ de la Eŭropa Plenuma Agentejo pri Edukado kaj Kulturo (EACEA).`
+      }
+    };
+
+    function setElText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function copyText(text, btn) {
+      if (!btn) return;
+      const labels = UI_LABELS[currentLang] || UI_LABELS.uk;
+      const finish = () => {
+        btn.classList.add(`is-copied`);
+        btn.textContent = labels.copiedBtn;
+        setTimeout(() => {
+          btn.classList.remove(`is-copied`);
+          btn.textContent = labels.copyBtn;
+        }, 1800);
+      };
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).then(finish).catch(() => {
+          fallbackCopy(text);
+          finish();
+        });
+      } else {
+        fallbackCopy(text);
+        finish();
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement(`textarea`);
+      ta.value = text;
+      ta.setAttribute(`readonly`, ``);
+      ta.style.position = `fixed`;
+      ta.style.opacity = `0`;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand(`copy`); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function selectAiBlock(idx) {
+      activeAiBlock = idx;
+      renderProjects();
+    }
+
+    function filterProjects(cat) {
+      currentFilter = cat;
+      const btns = [`all`, `chem`, `digital`, `eco`, `universal`];
+      btns.forEach((b) => {
+        const el = document.getElementById(`flt-${b}`);
+        if (el) el.classList.toggle(`is-active`, b === cat);
+      });
+      renderTable();
+    }
+
+    function setLanguage(lang) {
+      if (!CONTENT[lang]) return;
+      currentLang = lang;
+
+      [`uk`, `en`, `pl`, `eo`].forEach((code) => {
+        const btn = document.getElementById(`btn-lang-${code}`);
+        if (btn) {
+          const active = code === lang;
+          btn.classList.toggle(`is-active`, active);
+          btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        }
+      });
+
+      renderAll();
+    }
+
+    function renderAll() {
+      const ui = UI_LABELS[currentLang];
+      const data = CONTENT[currentLang];
+
+      document.documentElement.lang = ui.htmlLang;
+      document.title = ui.pageTitle;
+
+      setElText(`brand-tag`, ui.brandTag);
+      setElText(`nav-phil`, ui.nav.phil);
+      setElText(`nav-table`, ui.nav.table);
+      setElText(`nav-proj`, ui.nav.proj);
+      setElText(`nav-part`, ui.nav.part);
+      setElText(`nav-cont`, ui.nav.cont);
+
+      /* Hero */
+      setElText(`hero-pill`, data.heroPill);
+      setElText(`hero-meta`, data.heroMeta);
+      setElText(`hero-title`, data.heroTitle);
+      setElText(`hero-standfirst`, data.heroStandfirst);
+      setElText(`hero-mission`, data.heroMission);
+      setElText(`hero-portal-label`, data.heroPortalLabel);
+      setElText(`hero-portal-note`, data.heroPortalNote);
+      setElText(`copy-home-btn`, ui.copyBtn);
+
+      const figuresEl = document.getElementById(`hero-figures`);
+      if (figuresEl) {
+        figuresEl.innerHTML = data.figures.map((f) => `
+          <div class="figure-card">
+            <span class="fig-label">${escapeHtml(f.label)}</span>
+            <span class="fig-value">${escapeHtml(f.value)}</span>
+            <span class="fig-note">${escapeHtml(f.note)}</span>
+          </div>
+        `).join(``);
+      }
+
+      /* Section 1 */
+      setElText(`s1-pill`, data.s1Pill);
+      setElText(`s1-meta`, data.s1Meta);
+      setElText(`s1-title`, data.s1Title);
+      setElText(`s1-standfirst`, data.s1Standfirst);
+      setElText(`s1-intro`, data.s1Intro);
+
+      const trackEl = document.getElementById(`s1-track`);
+      if (trackEl) {
+        trackEl.innerHTML = data.s1Track.map((t) => `
+          <div class="track-step">
+            <span class="index-num">${escapeHtml(t.num)}</span>
+            <h3>${escapeHtml(t.title)}</h3>
+            <p>${escapeHtml(t.desc)}</p>
+          </div>
+        `).join(``);
+      }
+
+      const pillarsEl = document.getElementById(`s1-pillars`);
+      if (pillarsEl) {
+        pillarsEl.innerHTML = data.s1Pillars.map((p) => `
+          <article class="pillar-card">
+            <div class="pillar-header">
+              <span class="dossier-pill">${escapeHtml(p.tag)}</span>
+              <h3>${escapeHtml(p.title)}</h3>
+            </div>
+            <p>${escapeHtml(p.text)}</p>
+          </article>
+        `).join(``);
+      }
+
+      setElText(`s1-stack-title`, data.s1StackTitle);
+      const stackEl = document.getElementById(`s1-stack-grid`);
+      if (stackEl) {
+        stackEl.innerHTML = data.s1Stack.map((s) => `
+          <div class="stack-item">
+            <strong>${escapeHtml(s.name)}</strong>
+            <span>${escapeHtml(s.role)}</span>
+          </div>
+        `).join(``);
+      }
+
+      /* Section 2 */
+      setElText(`s2-pill`, data.s2Pill);
+      setElText(`s2-meta`, data.s2Meta);
+      setElText(`s2-title`, data.s2Title);
+      setElText(`s2-standfirst`, data.s2Standfirst);
+      setElText(`filter-label`, ui.filterLabel);
+      setElText(`flt-all`, ui.filters.all);
+      setElText(`flt-chem`, ui.filters.chem);
+      setElText(`flt-digital`, ui.filters.digital);
+      setElText(`flt-eco`, ui.filters.eco);
+      setElText(`flt-universal`, ui.filters.universal);
+
+      renderTable();
+      renderDiagram();
+
+      /* Section 3 */
+      setElText(`s3-pill`, data.s3Pill);
+      setElText(`s3-meta`, data.s3Meta);
+      setElText(`s3-title`, data.s3Title);
+      setElText(`s3-standfirst`, data.s3Standfirst);
+      renderProjects();
+
+      /* Section 4 */
+      setElText(`s4-pill`, data.s4Pill);
+      setElText(`s4-meta`, data.s4Meta);
+      setElText(`s4-title`, data.s4Title);
+      setElText(`s4-standfirst`, data.s4Standfirst);
+
+      const euEl = document.getElementById(`eu-programs-strip`);
+      if (euEl) {
+        euEl.innerHTML = data.euPrograms.map((prog) => `
+          <span class="tag-chip tag-chip-slate">${escapeHtml(prog)}</span>
+        `).join(``);
+      }
+
+      const roadEl = document.getElementById(`roadmap-grid`);
+      if (roadEl) {
+        roadEl.innerHTML = data.roadmap.map((r) => `
+          <article class="roadmap-card">
+            <span class="index-num">${escapeHtml(r.num)}</span>
+            <h3>${escapeHtml(r.title)}</h3>
+            <p>${escapeHtml(r.desc)}</p>
+          </article>
+        `).join(``);
+      }
+
+      setElText(`formats-title`, data.formatsTitle);
+      setElText(`formats-standfirst`, data.formatsStandfirst);
+
+      const partEl = document.getElementById(`partners-grid`);
+      if (partEl) {
+        partEl.innerHTML = data.partners.map((pt) => `
+          <article class="partner-card">
+            <span class="dossier-pill">${escapeHtml(pt.badge)}</span>
+            <h3>${escapeHtml(pt.title)}</h3>
+            <p>${escapeHtml(pt.desc)}</p>
+            <ul class="wp-list">
+              ${pt.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join(``)}
+            </ul>
+          </article>
+        `).join(``);
+      }
+
+      /* Section 5 */
+      setElText(`s5-pill`, data.s5Pill);
+      setElText(`s5-meta`, data.s5Meta);
+      setElText(`s5-title`, data.s5Title);
+      setElText(`s5-intro`, data.s5Intro);
+
+      const badgeEl = document.getElementById(`coordinator-badge`);
+      if (badgeEl) {
+        badgeEl.innerHTML = `
+          <strong>${escapeHtml(data.coordinatorName)}</strong>
+          <span>${escapeHtml(data.coordinatorOrg)}</span>
+        `;
+      }
+
+      const contactEl = document.getElementById(`contact-items`);
+      if (contactEl) {
+        contactEl.innerHTML = data.contacts.map((c) => `
+          <div class="contact-row">
+            <div class="contact-info">
+              <span class="c-type">${escapeHtml(c.type)}</span>
+              <span class="c-val">${escapeHtml(c.val)}</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('${escapeHtml(c.copyVal)}', this)">${escapeHtml(ui.copyBtn)}</button>
+          </div>
+        `).join(``);
+      }
+
+      setElText(`disclaimer-label`, data.disclaimerLabel);
+      setElText(`disclaimer-text`, data.disclaimerText);
+    }
+
+    function renderTable() {
+      const ui = UI_LABELS[currentLang];
+      const data = CONTENT[currentLang];
+
+      const headRow = document.getElementById(`table-head-row`);
+      if (headRow) {
+        headRow.innerHTML = data.tableHeaders.map((h) => `<th>${escapeHtml(h)}</th>`).join(``);
+      }
+
+      const tbody = document.getElementById(`table-body`);
+      if (tbody) {
+        tbody.innerHTML = data.projects.map((p) => {
+          const hidden = currentFilter !== `all` && p.category !== currentFilter ? `is-hidden` : ``;
+          const shortTitle = p.name.split(`—`)[0].trim();
+          return `
+            <tr class="${hidden}">
+              <td class="proj-name-cell">
+                <strong>${escapeHtml(shortTitle)}</strong>
+                <em>${escapeHtml(p.subtitle.split(`·`)[0].trim())}</em>
+              </td>
+              <td>${escapeHtml(p.shortFocus)}</td>
+              <td>${escapeHtml(p.framework)}<br><span style="color: var(--on-surface-variant); font-size: 0.84rem;">${escapeHtml(p.scope)}</span></td>
+              <td>${escapeHtml(p.techChips.slice(0, 4).join(`, `))}</td>
+              <td>
+                <div class="table-portal-box">
+                  <span class="table-portal-code">${escapeHtml(p.portal)}</span>
+                  <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
+                    <a href="#proj-${escapeHtml(p.id)}" class="btn btn-secondary btn-sm">${escapeHtml(ui.jumpProfile)}</a>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="copyText('${escapeHtml(p.portal)}', this)">${escapeHtml(ui.copyBtn)}</button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join(``);
+      }
+    }
+
+    function renderDiagram() {
+      const data = CONTENT[currentLang];
+      setElText(`diagram-title`, data.diagramTitle);
+      const n = data.diagramNodes;
+      const container = document.getElementById(`ecosystem-svg-container`);
+      if (!container) return;
+
+      container.innerHTML = `
+        <svg class="diagram-svg" viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(data.diagramTitle)}">
+          <!-- Connectors -->
+          <line x1="440" y1="62" x2="220" y2="115" stroke="var(--outline-variant)" stroke-width="2" />
+          <line x1="440" y1="62" x2="660" y2="115" stroke="var(--outline-variant)" stroke-width="2" />
+          <line x1="220" y1="185" x2="290" y2="222" stroke="var(--secondary)" stroke-width="2" />
+          <line x1="660" y1="185" x2="590" y2="222" stroke="var(--secondary)" stroke-width="2" />
+          <line x1="440" y1="62" x2="440" y2="222" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="4 4" />
+
+          <!-- Core Top Banner -->
+          <rect x="260" y="14" width="360" height="48" rx="4" fill="var(--primary)" />
+          <text x="440" y="43" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="14" font-weight="600">${escapeHtml(n.core)}</text>
+
+          <!-- Left Node: WTiM -->
+          <rect x="40" y="115" width="350" height="70" rx="6" fill="var(--background)" stroke="var(--secondary)" stroke-width="1.5" />
+          <rect x="40" y="115" width="8" height="70" rx="2" fill="var(--data-1)" />
+          <text x="64" y="144" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="16" font-weight="600">${escapeHtml(n.wtimTitle)}</text>
+          <text x="64" y="168" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12.5">${escapeHtml(n.wtimSub)}</text>
+
+          <!-- Right Node: AI-VP-Chem -->
+          <rect x="490" y="115" width="350" height="70" rx="6" fill="var(--background)" stroke="var(--secondary)" stroke-width="1.5" />
+          <rect x="490" y="115" width="8" height="70" rx="2" fill="var(--data-2)" />
+          <text x="514" y="144" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="16" font-weight="600">${escapeHtml(n.aivpTitle)}</text>
+          <text x="514" y="168" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12.5">${escapeHtml(n.aivpSub)}</text>
+
+          <!-- Bottom Left/Center: EcoSolver -->
+          <rect x="40" y="222" width="390" height="66" rx="6" fill="var(--surface-container)" stroke="var(--data-3)" stroke-width="1.5" />
+          <text x="60" y="250" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="15.5" font-weight="600">${escapeHtml(n.ecoTitle)}</text>
+          <text x="60" y="272" fill="var(--secondary)" font-family="var(--font-body)" font-size="12.5" font-weight="600">${escapeHtml(n.ecoSub)}</text>
+
+          <!-- Bottom Right: SuperMAN -->
+          <rect x="450" y="222" width="390" height="66" rx="6" fill="var(--surface-container)" stroke="var(--primary-container)" stroke-width="2" />
+          <text x="470" y="250" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="15.5" font-weight="600">${escapeHtml(n.superTitle)}</text>
+          <text x="470" y="272" fill="var(--tertiary)" font-family="var(--font-body)" font-size="12.5" font-weight="600">${escapeHtml(n.superSub)}</text>
+        </svg>
+      `;
+    }
+
+    function renderProjects() {
+      const ui = UI_LABELS[currentLang];
+      const data = CONTENT[currentLang];
+      const container = document.getElementById(`projects-container`);
+      if (!container) return;
+
+      container.innerHTML = data.projects.map((p) => {
+        let extraHtml = ``;
+        if (p.extraType === `wtim`) {
+          extraHtml = `
+            <div class="interactive-box">
+              <div class="interactive-box-head">
+                <h4>${escapeHtml(p.extraTitle)}</h4>
+              </div>
+              <div class="dual-compare">
+                <div class="dual-col">
+                  <h5>${escapeHtml(p.extraLeftTitle)}</h5>
+                  <p>${escapeHtml(p.extraLeftText)}</p>
+                </div>
+                <div class="dual-col">
+                  <h5>${escapeHtml(p.extraRightTitle)}</h5>
+                  <p>${escapeHtml(p.extraRightText)}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (p.extraType === `aivp`) {
+          const curBlock = p.blocks[activeAiBlock] || p.blocks[0];
+          extraHtml = `
+            <div class="interactive-box">
+              <div class="interactive-box-head">
+                <h4>${escapeHtml(p.extraTitle)}</h4>
+              </div>
+              <div class="arch-tabs" role="tablist" aria-label="5-block cloud architecture">
+                ${p.blocks.map((b, i) => `
+                  <button type="button" role="tab" aria-selected="${i === activeAiBlock ? `true` : `false`}" class="arch-tab ${i === activeAiBlock ? `is-active` : ``}" onclick="selectAiBlock(${i})">
+                    ${escapeHtml(b.short)}
+                  </button>
+                `).join(``)}
+              </div>
+              <div class="arch-detail fade-in">
+                <strong>${escapeHtml(curBlock.title)}</strong>
+                <p>${escapeHtml(curBlock.desc)}</p>
+              </div>
+            </div>
+          `;
+        } else if (p.extraType === `eco`) {
+          extraHtml = `
+            <div class="interactive-box">
+              <div class="interactive-box-head">
+                <h4>${escapeHtml(p.extraTitle)}</h4>
+              </div>
+              <div class="eco-triad">
+                ${p.triad.map((t) => `
+                  <div class="eco-cell">
+                    <strong>${escapeHtml(t.title)}</strong>
+                    <span>${escapeHtml(t.desc)}</span>
+                  </div>
+                `).join(``)}
+              </div>
+            </div>
+          `;
+        } else if (p.extraType === `super`) {
+          extraHtml = `
+            <div class="interactive-box">
+              <div class="interactive-box-head">
+                <h4>${escapeHtml(p.extraTitle)}</h4>
+              </div>
+              <div class="eco-triad">
+                ${p.levels.map((lv) => `
+                  <div class="eco-cell">
+                    <strong>${escapeHtml(lv.title)}</strong>
+                    <span>${escapeHtml(lv.desc)}</span>
+                  </div>
+                `).join(``)}
+              </div>
+              <div class="chip-group">
+                ${p.sectors.map((sec) => `<span class="tag-chip tag-chip-slate">${escapeHtml(sec)}</span>`).join(``)}
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <article id="proj-${escapeHtml(p.id)}" class="project-article">
+            <div class="dossier-bar" style="margin-bottom: 0;">
+              <div class="dossier-left">
+                <span class="index-num">${escapeHtml(p.index)}</span>
+                <span class="dossier-pill">${escapeHtml(p.name.split(`—`)[0].trim())}</span>
+                <span class="dossier-meta">${escapeHtml(p.subtitle)}</span>
+              </div>
+            </div>
+
+            <div class="project-grid">
+              <div>
+                <h3 class="project-title">${escapeHtml(p.name)}</h3>
+                ${p.paragraphs.map((para) => `<p class="prose">${escapeHtml(para)}</p>`).join(``)}
+                ${extraHtml}
+              </div>
+
+              <aside class="project-aside">
+                <div>
+                  <p class="portal-label">${escapeHtml(ui.portalLabel)}</p>
+                  <div class="portal-url-row" style="margin-top: var(--space-xs); background: var(--surface-container-low);">
+                    <span class="portal-url-text">${escapeHtml(p.portal)}</span>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="copyText('${escapeHtml(p.portal)}', this)">${escapeHtml(ui.copyBtn)}</button>
+                  </div>
+                </div>
+
+                <dl class="spec-list">
+                  <div class="spec-row">
+                    <dt>${escapeHtml(data.tableHeaders[2])}</dt>
+                    <dd>${escapeHtml(p.framework)} · ${escapeHtml(p.scope)}</dd>
+                  </div>
+                  <div class="spec-row">
+                    <dt>${escapeHtml(data.tableHeaders[3])}</dt>
+                    <dd>
+                      <div class="chip-group" style="margin-top: 0.25rem;">
+                        ${p.techChips.map((chip) => `<span class="tag-chip">${escapeHtml(chip)}</span>`).join(``)}
+                      </div>
+                    </dd>
+                  </div>
+                </dl>
+              </aside>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    document.addEventListener(`DOMContentLoaded`, () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>

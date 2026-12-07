@@ -1,0 +1,36 @@
+{
+  "defaultLang": "ua",
+  "repositoryUrl": "https://github.com/active4th/Home",
+  "heroVideoUrl": "https://youtu.be/xiC8YXhOz40?si=4CdOJ3QGF9f2nVE1",
+  "infographic": "/assets/aistudio/Active4th_STEM_and_AI_Framework_f0660cf1.jpg",
+  "languages": [
+    {
+      "code": "ua",
+      "htmlLang": "uk",
+      "label": "UA",
+      "name": "Українська",
+      "file": "./content/ua.md"
+    },
+    {
+      "code": "en",
+      "htmlLang": "en",
+      "label": "EN",
+      "name": "English",
+      "file": "./content/en.md"
+    },
+    {
+      "code": "pl",
+      "htmlLang": "pl",
+      "label": "PL",
+      "name": "Polski",
+      "file": "./content/pl.md"
+    },
+    {
+      "code": "eo",
+      "htmlLang": "eo",
+      "label": "EO",
+      "name": "Esperanto",
+      "file": "./content/eo.md"
+    }
+  ]
+}
