@@ -10,6 +10,7 @@ export interface UiLabels {
     exploreCta: string;
     portalCta: string;
     videoCta: string;
+    totalScienceVideoCta: string;
     presentationCta: string;
     quickStats: Array<{ value: string; label: string; note: string }>;
   };
@@ -60,7 +61,8 @@ const UI_DICTIONARY: Record<string, UiLabels> = {
     hero: {
       exploreCta: 'Оглянути проєкти',
       portalCta: 'Портал екосистеми',
-      videoCta: 'Відео (EN · 20+ мов)',
+      videoCta: 'Відео Active4th',
+      totalScienceVideoCta: 'Відео Total Science',
       presentationCta: 'Презентація (PDF · EN, 15 слайдів)',
       quickStats: [
         { value: '4', label: 'Проєкти екосистеми', note: 'WTiM · AI-VP-Chem · EcoSolver · SuperMAN' },
@@ -118,7 +120,8 @@ const UI_DICTIONARY: Record<string, UiLabels> = {
     hero: {
       exploreCta: 'Explore Projects',
       portalCta: 'Ecosystem Portal',
-      videoCta: 'Video (EN · 20+ langs)',
+      videoCta: 'Active4th Video',
+      totalScienceVideoCta: 'Total Science Video',
       presentationCta: 'Presentation Deck (PDF, 15 slides)',
       quickStats: [
         { value: '4', label: 'Ecosystem Projects', note: 'WTiM · AI-VP-Chem · EcoSolver · SuperMAN' },
@@ -176,7 +179,8 @@ const UI_DICTIONARY: Record<string, UiLabels> = {
     hero: {
       exploreCta: 'Zobacz projekty',
       portalCta: 'Portal ekosystemu',
-      videoCta: 'Wideo (EN · 20+ języków)',
+      videoCta: 'Wideo Active4th',
+      totalScienceVideoCta: 'Wideo Total Science',
       presentationCta: 'Prezentacja (PDF · EN, 15 slajdów)',
       quickStats: [
         { value: '4', label: 'Projekty ekosystemu', note: 'WTiM · AI-VP-Chem · EcoSolver · SuperMAN' },
@@ -234,7 +238,8 @@ const UI_DICTIONARY: Record<string, UiLabels> = {
     hero: {
       exploreCta: 'Esplori projektojn',
       portalCta: 'Portalo de ekosistemo',
-      videoCta: 'Video (EN · 20+ lingvoj)',
+      videoCta: 'Video Active4th',
+      totalScienceVideoCta: 'Video Total Science',
       presentationCta: 'Prezento (PDF · EN, 15 lumbildoj)',
       quickStats: [
         { value: '4', label: 'Projektoj', note: 'WTiM · AI-VP-Chem · EcoSolver · SuperMAN' },

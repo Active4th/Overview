@@ -17,6 +17,7 @@ export interface SiteConfig {
   defaultLang: string;
   repositoryUrl?: string;
   heroVideoUrl?: string;
+  totalScienceVideoUrl?: string;
   infographic?: string;
   presentationPdf?: string;
   languages: LanguageConfig[];

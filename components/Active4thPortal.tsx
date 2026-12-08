@@ -312,43 +312,6 @@ export default function Active4thPortal({
                     <MarkdownText text={doc.mission} />
                   </div>
                 )}
-
-                <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                  <a
-                    href="#sec-projects"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#1C1917] text-[#FBF9F5] text-sm font-semibold hover:bg-[#1B4965] transition-colors whitespace-nowrap"
-                  >
-                    <span>{ui.hero.exploreCta}</span>
-                    <ArrowDown className="w-4 h-4" aria-hidden="true" />
-                  </a>
-
-                  <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
-                    {doc.ecosystemPortal && (
-                      <a
-                        href={doc.ecosystemPortal.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-[#D6CEBE] text-[#1C1917] text-sm font-semibold hover:bg-[#F3EFE7] transition-colors whitespace-nowrap"
-                      >
-                        <span>{doc.ecosystemPortal.label || ui.hero.portalCta}</span>
-                        <ArrowUpRight className="w-4 h-4 text-[#1B4965]" aria-hidden="true" />
-                      </a>
-                    )}
-
-                    {config.heroVideoUrl && (
-                      <a
-                        href={config.heroVideoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#F3EFE7] border border-[#D6CEBE] text-[#1C1917] text-sm font-semibold hover:bg-[#EAE3D5] transition-colors whitespace-nowrap"
-                      >
-                        <Play className="w-4 h-4 text-[#9A5B13]" aria-hidden="true" />
-                        <span>{ui.hero.videoCta}</span>
-                        <ArrowUpRight className="w-4 h-4 text-[#57534E]" aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
-                </div>
               </div>
 
               {/* Clean Typographic Portal Directory Card (Click-only, no Copy buttons) */}
@@ -401,6 +364,55 @@ export default function Active4thPortal({
                   </div>
                 )}
               </aside>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <a
+                href="#sec-projects"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#1C1917] text-[#FBF9F5] text-sm font-semibold hover:bg-[#1B4965] transition-colors whitespace-nowrap"
+              >
+                <span>{ui.hero.exploreCta}</span>
+                <ArrowDown className="w-4 h-4" aria-hidden="true" />
+              </a>
+
+              {doc.ecosystemPortal && (
+                <a
+                  href={doc.ecosystemPortal.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-[#D6CEBE] text-[#1C1917] text-sm font-semibold hover:bg-[#F3EFE7] transition-colors whitespace-nowrap"
+                >
+                  <span>{doc.ecosystemPortal.label || ui.hero.portalCta}</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#1B4965]" aria-hidden="true" />
+                </a>
+              )}
+
+              {config.heroVideoUrl && (
+                <a
+                  href={config.heroVideoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={`${ui.hero.videoCta} (EN · 20+)`}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#F3EFE7] border border-[#D6CEBE] text-[#1C1917] text-sm font-semibold hover:bg-[#EAE3D5] transition-colors whitespace-nowrap"
+                >
+                  <Play className="w-4 h-4 text-[#9A5B13]" aria-hidden="true" />
+                  <span>{ui.hero.videoCta}</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#57534E]" aria-hidden="true" />
+                </a>
+              )}
+
+              {config.totalScienceVideoUrl && (
+                <a
+                  href={config.totalScienceVideoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#F3EFE7] border border-[#D6CEBE] text-[#1C1917] text-sm font-semibold hover:bg-[#EAE3D5] transition-colors whitespace-nowrap"
+                >
+                  <Play className="w-4 h-4 text-[#1B4965]" aria-hidden="true" />
+                  <span>{ui.hero.totalScienceVideoCta}</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#57534E]" aria-hidden="true" />
+                </a>
+              )}
             </div>
           </div>
 
