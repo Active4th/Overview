@@ -110,4 +110,23 @@ Por pridiskuti la formaton de kunlaboro, organizi interretan renkontiĝon aŭ ri
 * **LinkedIn:** [linkedin.com/in/SerKon157](https://www.linkedin.com/in/SerKon157)
 * **Komunumoj en Facebook:** [Grupo Active4th](https://www.facebook.com/groups/1142483138752798) | [Grupo WTiM](https://www.facebook.com/groups/853644870520442)
 
+---
+
+## 5. Manifesto de Active4th
+
+1. **Esplorado estas natura stato de la homo.** Infano esploras konsumante kaj konsumas esplorante. Edukado devas disvolvi tiun econ, ne estingi ĝin.
+2. **Fakto sen la maniero de ĝia akiro ne estas scio.** Ĉiu instrumaterialo montras la aparaton, la analizajn metodojn kaj la datumtraktadon, ne nur la rezulton.
+3. **RBE = RBT + RBL.** Edukado per esploro konsistas el instruado bazita sur realaj esploroj (RBT) kaj propra esplorlaboro de la lernanto (RBL); RBT igas esplorpensadon alirebla je ĉiu nivelo, de la lernejo ĝis la magistriĝo.
+4. **Primaraj fontoj estas adaptataj sisteme.** Artikoloj, patentoj kaj disertacioj de la katedro, klasikaj fundamentaj verkoj kaj nuntempaj internaciaj esploroj estas transformataj en instrumaterialojn laŭ la trinivela algoritmo de elekto de fontoj.
+5. **Oni modeligas kaj la ekipaĵon, kaj la agadon.** La cifereca ĝemelo de la instalaĵo estas kompletigita per modelo de la ĉirkaŭa agado, verkita en la lingvo BPMN/YAWL.
+6. **Artefarita inteligento estas „biciklo por la menso”.** Fakuloj de la koncernaj fakoj mem kreas specialigitan programaron, simulilojn kaj ciferecajn kursojn laŭ la aliro SDD, sen deviga partopreno de profesiaj programistoj en ĉiu paŝo.
+7. **Instruistoj kaj docentoj estas kunesploristoj kaj mentoroj.** La lerneja instruisto de naturscienco fariĝas esploristo, lia instrukvanto malpliiĝas, kaj liaj propraj instruprogramoj baziĝas sur lia esplorado.
+8. **La esplorvojo estas daŭra kaj malfermita.** Ĝi iras de lernejaj rondoj kaj MAN (Malgranda Akademio de Sciencoj) ĝis doktoriĝo kaj la kluboj Total Science por plenkreskuloj, kaj inkluzivas la ideojn de Open Science.
+9. **Integra reala objekto anstataŭ izolitaj fakoj.** La fakoj kunvenas ĉe konkreta teknologio aŭ objekto: akvopreparado, virtuala produktado, urba infrastrukturo.
+10. **Partnereco komenciĝas en iu ajn skalo.** De loka pilota kurso ĝis internacia grantkonsorcio.
+
+> **Plena teksto kaj analizo:** [Analysis and Manifesto](https://zenodo.org/records/25050305)
+
+---
+
 > *Jura rezervo:* La ekosistemo Active4th kaj la prezentitaj projektaj iniciatoj akordas kun la prioritatoj de Erasmus+ (KA220-HED), Horizonto Eŭropo kaj la Eŭropa Verda Interkonsento. La opinioj kaj edukaj konceptoj reflektas la pozicion de la aŭtoroj de la iniciato kaj ne nepre estas la oficiala pozicio de la Eŭropa Unio aŭ de la Eŭropa Plenuma Agentejo pri Edukado kaj Kulturo (EACEA).

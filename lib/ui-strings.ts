@@ -4,6 +4,7 @@ export interface UiLabels {
     comparison: string;
     projects: string;
     partnership: string;
+    manifesto: string;
     contacts: string;
   };
   hero: {
@@ -56,6 +57,7 @@ const UI_DICTIONARY: Record<string, UiLabels> = {
       comparison: 'Порівняння',
       projects: '4 Проєкти',
       partnership: 'Партнерство',
+      manifesto: 'Маніфест',
       contacts: 'Контакти',
     },
     hero: {
@@ -115,6 +117,7 @@ const UI_DICTIONARY: Record<string, UiLabels> = {
       comparison: 'Comparison',
       projects: '4 Projects',
       partnership: 'Partnership',
+      manifesto: 'Manifesto',
       contacts: 'Contacts',
     },
     hero: {
@@ -174,6 +177,7 @@ const UI_DICTIONARY: Record<string, UiLabels> = {
       comparison: 'Porównanie',
       projects: '4 Projekty',
       partnership: 'Partnerstwo',
+      manifesto: 'Manifest',
       contacts: 'Kontakty',
     },
     hero: {
@@ -233,6 +237,7 @@ const UI_DICTIONARY: Record<string, UiLabels> = {
       comparison: 'Komparo',
       projects: '4 Projektoj',
       partnership: 'Partnereco',
+      manifesto: 'Manifesto',
       contacts: 'Kontaktoj',
     },
     hero: {

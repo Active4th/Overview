@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowDown,
   ArrowUpRight,
+  BookOpen,
   CheckCircle2,
   Compass,
   ExternalLink,
@@ -88,7 +89,8 @@ export default function Active4thPortal({
   const secComparison = doc.sections[1];
   const secProjects = doc.sections[2];
   const secCooperation = doc.sections[3];
-  const extraSections = doc.sections.slice(4);
+  const secManifesto = doc.sections[4];
+  const extraSections = doc.sections.slice(5);
 
   const projectsList = useMemo(
     () => secProjects?.projects || [],
@@ -159,11 +161,19 @@ export default function Active4thPortal({
             Active4th
           </a>
 
-          {/* Zone 2: 5 concise single-line text nav links */}
+          {/* Zone 2: concise single-line text nav links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-6 text-sm font-medium text-[#57534E]"
+            className="hidden lg:flex items-center gap-5 text-sm font-medium text-[#57534E]"
           >
+            {secManifesto && (
+              <a
+                href="#sec-manifesto"
+                className="hover:text-[#1C1917] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+              >
+                {ui.nav.manifesto}
+              </a>
+            )}
             {secPhilosophy && (
               <a
                 href="#sec-philosophy"
@@ -240,7 +250,7 @@ export default function Active4thPortal({
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-expanded={mobileMenuOpen}
               aria-label={ui.mobileMenuLabel}
-              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[#E5E0D8] bg-white text-[#1C1917]"
+              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[#E5E0D8] bg-white text-[#1C1917]"
             >
               {mobileMenuOpen ? (
                 <X className="w-5 h-5" aria-hidden="true" />
@@ -255,9 +265,10 @@ export default function Active4thPortal({
         {mobileMenuOpen && (
           <nav
             aria-label="Mobile section navigation"
-            className="md:hidden border-t border-[#E5E0D8] bg-white px-4 py-3 flex flex-col gap-1"
+            className="lg:hidden border-t border-[#E5E0D8] bg-white px-4 py-3 flex flex-col gap-1"
           >
             {[
+              { href: '#sec-manifesto', label: ui.nav.manifesto, show: !!secManifesto },
               { href: '#sec-philosophy', label: ui.nav.philosophy, show: !!secPhilosophy },
               { href: '#sec-comparison', label: ui.nav.comparison, show: !!secComparison },
               { href: '#sec-projects', label: ui.nav.projects, show: !!secProjects },
@@ -279,10 +290,10 @@ export default function Active4thPortal({
         )}
       </header>
 
-      <main className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-20">
+      <main className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
         {/* Hero / Masthead */}
-        <section aria-labelledby="hero-heading" className="space-y-10">
-          <div className="space-y-6">
+        <section aria-labelledby="hero-heading">
+          <div className="space-y-5">
             <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-widest text-[#57534E] font-medium">
               <span>Active Force Ecosystem</span>
               <span aria-hidden="true">·</span>
@@ -415,34 +426,90 @@ export default function Active4thPortal({
               )}
             </div>
           </div>
-
-          {/* 4-Column Quantitative Strip */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {ui.hero.quickStats.map((stat, idx) => (
-              <div
-                key={idx}
-                className="bg-white border border-[#E5E0D8] rounded-xl p-5 flex flex-col gap-1"
-              >
-                <span className="text-xs uppercase tracking-wider text-[#57534E] font-medium">
-                  {stat.label}
-                </span>
-                <span className="font-serif text-3xl font-semibold text-[#1C1917] tabular-nums">
-                  {stat.value}
-                </span>
-                <span className="text-xs text-[#1B4965] font-medium">
-                  {stat.note}
-                </span>
-              </div>
-            ))}
-          </div>
         </section>
+
+        {/* 10-Point Active4th Manifesto (directly after Hero CTA links) */}
+        {secManifesto && (
+          <section
+            id="sec-manifesto"
+            aria-labelledby="manifesto-heading"
+            className="pt-8 border-t border-[#E5E0D8] space-y-6 scroll-mt-20"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+              <div className="space-y-2">
+                <div className="text-xs uppercase tracking-widest text-[#57534E] font-mono">
+                  Active4th Manifesto · RBE · SDD · Open Science
+                </div>
+                <h2
+                  id="manifesto-heading"
+                  className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-[#1C1917] text-balance"
+                >
+                  {secManifesto.title}
+                </h2>
+              </div>
+
+              {secManifesto.actionLink && (
+                <a
+                  href={secManifesto.actionLink.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1B4965] text-white text-sm font-semibold hover:bg-[#123347] transition-colors whitespace-nowrap shrink-0 self-start sm:self-end"
+                >
+                  <BookOpen className="w-4 h-4" aria-hidden="true" />
+                  <span>{secManifesto.actionLink.label}</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+
+            {secManifesto.paragraphs.map((p, idx) => (
+              <p key={idx} className="max-w-3xl text-base leading-relaxed text-[#292524]">
+                <MarkdownText text={p} />
+              </p>
+            ))}
+
+            {secManifesto.orderedItems.length > 0 && (
+              <ol className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {secManifesto.orderedItems.map((item, idx) => (
+                  <li
+                    key={idx}
+                    className="bg-white border border-[#E5E0D8] rounded-xl p-5 flex items-start gap-4"
+                  >
+                    <span className="font-mono text-sm font-semibold text-[#9A5B13] tabular-nums shrink-0 pt-0.5">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <div className="text-sm sm:text-[0.95rem] leading-relaxed text-[#292524]">
+                      <MarkdownText text={item} />
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </section>
+        )}
+
+        {/* Interactive Ecosystem Infographic (immediately after Manifesto) */}
+        {infographicSrc && (
+          <section
+            id="sec-infographic"
+            aria-label={ui.infographic.title}
+            className="pt-8 border-t border-[#E5E0D8] scroll-mt-20"
+          >
+            <EcosystemInfographic
+              imageSrc={infographicSrc}
+              labels={ui.infographic}
+              projects={projectsList}
+              onSelectProject={jumpToProject}
+            />
+          </section>
+        )}
 
         {/* Section 1: Philosophy, Pedagogy & Tech Engine */}
         {secPhilosophy && (
           <section
             id="sec-philosophy"
             aria-labelledby="sec1-heading"
-            className="pt-8 border-t border-[#E5E0D8] space-y-8"
+            className="pt-8 border-t border-[#E5E0D8] space-y-6 scroll-mt-20"
           >
             <div className="space-y-2">
               <div className="text-xs uppercase tracking-widest text-[#57534E] font-mono">
@@ -496,7 +563,7 @@ export default function Active4thPortal({
           <section
             id="sec-comparison"
             aria-labelledby="sec2-heading"
-            className="pt-8 border-t border-[#E5E0D8] space-y-8"
+            className="pt-8 border-t border-[#E5E0D8] space-y-6 scroll-mt-20"
           >
             <div className="space-y-2">
               <div className="text-xs uppercase tracking-widest text-[#57534E] font-mono">
@@ -676,16 +743,6 @@ export default function Active4thPortal({
                 </div>
               </>
             )}
-
-            {/* Interactive Ecosystem Infographic (replaces simple SVG diagram) */}
-            {infographicSrc && (
-              <EcosystemInfographic
-                imageSrc={infographicSrc}
-                labels={ui.infographic}
-                projects={projectsList}
-                onSelectProject={jumpToProject}
-              />
-            )}
           </section>
         )}
 
@@ -694,7 +751,7 @@ export default function Active4thPortal({
           <section
             id="sec-projects"
             aria-labelledby="sec3-heading"
-            className="pt-8 border-t border-[#E5E0D8] space-y-8"
+            className="pt-8 border-t border-[#E5E0D8] space-y-6 scroll-mt-20"
           >
             <div className="space-y-2">
               <div className="text-xs uppercase tracking-widest text-[#57534E] font-mono">
@@ -716,12 +773,12 @@ export default function Active4thPortal({
               ))}
             </div>
 
-            <div className="space-y-8">
+            <div className="space-y-6">
               {projectsList.map((proj, pIdx) => (
                 <article
                   key={proj.id}
                   id={`proj-${proj.id}`}
-                  className="bg-white border border-[#E5E0D8] rounded-xl p-6 sm:p-8 space-y-6"
+                  className="bg-white border border-[#E5E0D8] rounded-xl p-6 sm:p-8 space-y-6 scroll-mt-20"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#E5E0D8] pb-5">
                     <div className="space-y-1">
@@ -832,7 +889,7 @@ export default function Active4thPortal({
           <section
             id="sec-partnership"
             aria-labelledby="sec4-heading"
-            className="pt-8 border-t border-[#E5E0D8] space-y-10"
+            className="pt-8 border-t border-[#E5E0D8] space-y-7 scroll-mt-20"
           >
             <div className="space-y-3">
               <div className="text-xs uppercase tracking-widest text-[#57534E] font-mono">
@@ -910,7 +967,7 @@ export default function Active4thPortal({
           <section
             id="sec-contacts"
             aria-labelledby="contacts-heading"
-            className="pt-8 border-t border-[#E5E0D8]"
+            className="pt-8 border-t border-[#E5E0D8] scroll-mt-20"
           >
             <div className="bg-white border border-[#E5E0D8] rounded-xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-5 space-y-4">
@@ -978,6 +1035,15 @@ export default function Active4thPortal({
                 <MarkdownText text={p} />
               </p>
             ))}
+            {sec.orderedItems.length > 0 && (
+              <ol className="list-decimal pl-5 space-y-2 text-sm text-[#292524]">
+                {sec.orderedItems.map((item, idx) => (
+                  <li key={idx}>
+                    <MarkdownText text={item} />
+                  </li>
+                ))}
+              </ol>
+            )}
             {sec.bullets.length > 0 && (
               <ul className="list-disc pl-5 space-y-2 text-sm text-[#292524]">
                 {sec.bullets.map((b, idx) => (

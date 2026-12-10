@@ -58,6 +58,7 @@ export interface ParsedSection {
   bullets: string[];
   orderedItems: string[];
   blockquotes: string[];
+  actionLink?: MarkdownLink | null;
   table: TableData | null;
   projects: ProjectProfile[];
   subSections: SubSection[];
@@ -289,13 +290,18 @@ export function parseMarkdownContent(rawMarkdown: string, lang: LanguageConfig):
     const mainLines = firstH3 === -1 ? chunk.lines : chunk.lines.slice(0, firstH3);
     const parsedMain = parseBodyBlocks(mainLines);
 
-    // Check for ecosystem portal blockquote in Section 1
-    if (sIdx === 0) {
-      for (const bq of parsedMain.blockquotes) {
-        const link = extractFirstLink(bq);
-        if (link) {
+    let actionLink: MarkdownLink | null = null;
+
+    for (const bq of parsedMain.blockquotes) {
+      const link = extractFirstLink(bq);
+      if (link) {
+        if (sIdx === 0) {
           ecosystemPortal = link;
+        } else {
+          actionLink = link;
         }
+      } else if (sIdx === sectionChunks.length - 1) {
+        disclaimer = bq;
       }
     }
 
@@ -340,7 +346,10 @@ export function parseMarkdownContent(rawMarkdown: string, lang: LanguageConfig):
           });
         } else {
           if (sIdx === sectionChunks.length - 1 && parsedH3.blockquotes.length > 0) {
-            disclaimer = parsedH3.blockquotes[parsedH3.blockquotes.length - 1];
+            const nonLinkQuotes = parsedH3.blockquotes.filter((bq) => !extractFirstLink(bq));
+            if (nonLinkQuotes.length > 0) {
+              disclaimer = nonLinkQuotes[nonLinkQuotes.length - 1];
+            }
           }
           subSections.push({
             title: h3.heading,
@@ -359,6 +368,7 @@ export function parseMarkdownContent(rawMarkdown: string, lang: LanguageConfig):
       bullets: parsedMain.bullets,
       orderedItems: parsedMain.orderedItems,
       blockquotes: parsedMain.blockquotes,
+      actionLink,
       table: parsedMain.table,
       projects,
       subSections,
