@@ -28,7 +28,7 @@ The **Active4th** ecosystem is implemented through four interrelated projects, e
 | Project | Subject core and focus | Grant framework and scope | Key technologies and methods | Project portal |
 | :---- | :---- | :---- | :---- | :---- |
 | **WTiM** (*RBT_WaterChem*) | Water treatment as an integrating core for research on, and production of, the reagents and materials used in it | Erasmus+ EMDM, KA220-HED, KA2 CBHE (120 ECTS; 60 for KA220-HED) | DWSIM, BPMN (Flowable / YAWL), IONiC VIPEr (ACS), Hermes Agent | [WTiM portal](https://active4th.github.io/WTiM/) |
-| **AI-VP-Chem** (*Virtual Productions*) | Interdisciplinary integration of chemical engineering, process control systems (APCS) and cybersecurity / IT for digital modelling of production facilities | Erasmus+ KA220-HED, 36 months, €400k (120 ECTS; 60 for KA220-HED) | 5-block architecture, DWSIM v10+, OPC UA / Web SCADA, ML, Rust, YAWL | [Virtual Productions portal](https://active4th.github.io/VirtualProductions/) |
+| **Virtual Productions** (*VP*) | Interdisciplinary integration of chemical engineering, process control systems (APCS) and cybersecurity / IT for digital modelling of production facilities | Erasmus+ KA220-HED, 36 months, €400k (120 ECTS; 60 for KA220-HED) | 5-block architecture, DWSIM v10+, OPC UA / Web SCADA, ML, Rust, YAWL | [Virtual Productions portal](https://active4th.github.io/VirtualProductions/) |
 | **EcoSolver** | Synergy of chemical technology, biotechnology and heat and power engineering, based on key environmental facilities of urban infrastructure | Erasmus+ KA220-HED, 36 months, €400k (60 ECTS core / 120 ECTS double degree) | SCADA and analytical-equipment simulators, Orange Data Mining, PyCaret, VR safety training | [EcoSolver portal](https://active4th.github.io/EcoSolver/) |
 | **SuperMAN** (*RBE = RBT + RBL*) | A universal methodological counterpart of WTiM for 8 industrial sectors | Erasmus+ (KA1, KA2, KA220-HED, SCH, ADU), Open Access, network of MAN and higher education institutions | 3-level source decomposition, DigChem4th, Google AI Stack | [SuperMAN portal](https://active4th.github.io/SuperMAN/) |
 
@@ -46,9 +46,9 @@ The two-year master's programme (**120 ECTS**, or **60 ECTS** for the first year
 
 > **Project portal:** [WTiM — Water Treatment in the Middle](https://active4th.github.io/WTiM/)
 
-### 3.2. AI-VP-Chem — Virtual Productions (AI-ChemEDU)
+### 3.2. Virtual Productions (VP)
 
-The **AI-VP-Chem / Virtual Productions** project (Erasmus+ KA220-HED, duration **36 months**, budget **€400k**) eliminates the traditional academic isolation between chemical engineering, process automation (APCS), and information technology and security. The educational and technological environment is built on a **5-block architecture**:
+The **Virtual Productions (VP)** project (Erasmus+ KA220-HED, duration **36 months**, budget **€400k**) eliminates the traditional academic isolation between chemical engineering, process automation (APCS), and information technology and security. The educational and technological environment is built on a **5-block architecture**:
 
 1. **Physicochemical modelling:** digital twins of reactors and process flowsheets based on **DWSIM (v10+)** and the **CAPE-OPEN** standards.
 2. **SCADA control emulation:** automatic control loops (PID/MPC), operator training simulators and streaming data transfer via **OPC UA/Web SCADA**.
@@ -58,7 +58,7 @@ The **AI-VP-Chem / Virtual Productions** project (Erasmus+ KA220-HED, duration *
 
 The educational model comprises a **4-semester double-degree programme (120 ECTS, 60 for KA220-HED)** with a shared first year and specialisation in the second year in three tracks: chemical engineering, process automation, and information systems security. The infrastructural core is the permanent **Interfaculty Virtual Productions Laboratory** (and a corresponding Open Source project), and cooperation with leading Ukrainian enterprises (**"Kyivteploenergo"**, **"Rivneazot"**) ensures work with real production data in training "T-shaped" specialists for Industry 4.0/5.0.
 
-> **Project portal:** [AI-VP-Chem — Virtual Productions](https://active4th.github.io/VirtualProductions/)
+> **Project portal:** [Virtual Productions (VP)](https://active4th.github.io/VirtualProductions/)
 
 ### 3.3. EcoSolver — Interdisciplinary Urban Ecology and Energy Efficiency
 

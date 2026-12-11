@@ -755,7 +755,7 @@ export default function Active4thPortal({
           >
             <div className="space-y-2">
               <div className="text-xs uppercase tracking-widest text-[#57534E] font-mono">
-                {secProjects.index} · WTiM · AI-VP-Chem · EcoSolver · SuperMAN
+                {secProjects.index} · WTiM · Virtual Productions (VP) · EcoSolver · SuperMAN
               </div>
               <h2
                 id="sec3-heading"
@@ -811,7 +811,7 @@ export default function Active4thPortal({
                     ))}
                   </div>
 
-                  {/* Interactive 5-Block Explorer (for AI-VP-Chem or any project with ordered list) */}
+                  {/* Interactive 5-Block Explorer (for Virtual Productions or any project with ordered list) */}
                   {proj.orderedItems.length > 0 && (
                     <div className="bg-[#FBF9F5] border border-[#E5E0D8] rounded-xl p-5 sm:p-6 space-y-4">
                       <div className="flex items-center gap-2 text-sm font-semibold text-[#1C1917]">

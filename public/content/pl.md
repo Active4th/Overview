@@ -28,7 +28,7 @@ Ekosystem **Active4th** jest realizowany za pomocą czterech wzajemnie powiązan
 | Projekt | Rdzeń tematyczny i zakres | Ramy grantowe i skala | Kluczowe technologie i metody | Portal projektu |
 | :---- | :---- | :---- | :---- | :---- |
 | **WTiM** (*RBT_WaterChem*) | Uzdatnianie wody jako integrujący rdzeń badań i produkcji odczynników oraz materiałów do tego celu | Erasmus+ EMDM, KA220-HED, KA2 CBHE (120 ECTS; 60 dla KA220-HED) | DWSIM, BPMN (Flowable / YAWL), IONiC VIPEr (ACS), Hermes Agent | [Portal WTiM](https://active4th.github.io/WTiM/) |
-| **AI-VP-Chem** (*Virtual Productions*) | Interdyscyplinarne połączenie inżynierii chemicznej, systemów automatycznego sterowania procesami technologicznymi (APCS) oraz cyberbezpieczeństwa / IT na potrzeby cyfrowego modelowania zakładów produkcyjnych | Erasmus+ KA220-HED, 36 mies., 400 tys. euro (120 ECTS; 60 dla KA220-HED) | 5-blokowa architektura, DWSIM v10+, OPC UA / Web SCADA, ML, Rust, YAWL | [Portal Virtual Productions](https://active4th.github.io/VirtualProductions/) |
+| **Virtual Productions** (*VP*) | Interdyscyplinarne połączenie inżynierii chemicznej, systemów automatycznego sterowania procesami technologicznymi (APCS) oraz cyberbezpieczeństwa / IT na potrzeby cyfrowego modelowania zakładów produkcyjnych | Erasmus+ KA220-HED, 36 mies., 400 tys. euro (120 ECTS; 60 dla KA220-HED) | 5-blokowa architektura, DWSIM v10+, OPC UA / Web SCADA, ML, Rust, YAWL | [Portal Virtual Productions](https://active4th.github.io/VirtualProductions/) |
 | **EcoSolver** | Synergia technologii chemicznej, biotechnologii i ciepłownictwa na bazie kluczowych obiektów ekologicznych miejskiej infrastruktury | Erasmus+ KA220-HED, 36 mies., 400 tys. euro (60 ECTS rdzeń / 120 ECTS podwójny dyplom) | Symulatory SCADA i aparatury analitycznej, Orange Data Mining, PyCaret, szkolenia VR z bezpieczeństwa | [Portal EcoSolver](https://active4th.github.io/EcoSolver/) |
 | **SuperMAN** (*RBE = RBT + RBL*) | Uniwersalny odpowiednik metodyczny WTiM dla 8 branż przemysłu | Erasmus+ (KA1, KA2, KA220-HED, SCH, ADU), Open Access, sieć MAN i uczelni | 3-poziomowa dekompozycja źródeł, DigChem4th, Google AI Stack | [Portal SuperMAN](https://active4th.github.io/SuperMAN/) |
 
@@ -46,9 +46,9 @@ Dwuletni program magisterski (**120 ECTS**, albo **60 ECTS** dla pierwszego roku
 
 > **Portal projektu:** [WTiM — Water Treatment in the Middle](https://active4th.github.io/WTiM/)
 
-### 3.2. AI-VP-Chem — Virtual Productions (AI-ChemEDU)
+### 3.2. Virtual Productions (VP)
 
-Projekt **AI-VP-Chem / Virtual Productions** (Erasmus+ KA220-HED, czas trwania **36 miesięcy**, budżet **400 tys. euro**) usuwa tradycyjną izolację akademicką między inżynierią chemiczną, automatyzacją procesów technologicznych (APCS) oraz technologiami informacyjnymi i bezpieczeństwem. Środowisko edukacyjno-technologiczne zbudowane jest na **5-blokowej architekturze**:
+Projekt **Virtual Productions (VP)** (Erasmus+ KA220-HED, czas trwania **36 miesięcy**, budżet **400 tys. euro**) usuwa tradycyjną izolację akademicką między inżynierią chemiczną, automatyzacją procesów technologicznych (APCS) oraz technologiami informacyjnymi i bezpieczeństwem. Środowisko edukacyjno-technologiczne zbudowane jest na **5-blokowej architekturze**:
 
 1. **Modelowanie fizykochemiczne:** cyfrowe bliźniaki reaktorów i schematów technologicznych oparte na **DWSIM (v10+)** oraz standardach **CAPE-OPEN**.
 2. **Emulacja sterowania SCADA:** obwody automatycznej regulacji (PID/MPC), symulatory szkoleniowe dla operatorów oraz strumieniowa transmisja danych przez **OPC UA/Web SCADA**.
@@ -58,7 +58,7 @@ Projekt **AI-VP-Chem / Virtual Productions** (Erasmus+ KA220-HED, czas trwania *
 
 Model kształcenia obejmuje **4-semestralny program podwójnych dyplomów (120 ECTS, 60 dla KA220-HED)** ze wspólnym pierwszym rokiem i specjalizacją na drugim roku w trzech ścieżkach: inżynieria chemiczna, automatyzacja procesów oraz bezpieczeństwo systemów informacyjnych. Rdzeniem infrastrukturalnym jest stale działające **Międzywydziałowe Laboratorium Virtual Productions** (oraz odpowiadający mu projekt Open Source), a współpraca z wiodącymi przedsiębiorstwami Ukrainy (**„Kyivteploenergo”**, **„Rivneazot”**) zapewnia pracę z rzeczywistymi danymi produkcyjnymi przy kształceniu specjalistów „w kształcie litery T” dla Przemysłu 4.0/5.0.
 
-> **Portal projektu:** [AI-VP-Chem — Virtual Productions](https://active4th.github.io/VirtualProductions/)
+> **Portal projektu:** [Virtual Productions (VP)](https://active4th.github.io/VirtualProductions/)
 
 ### 3.3. EcoSolver — Interdyscyplinarna ekologia miejska i efektywność energetyczna
 

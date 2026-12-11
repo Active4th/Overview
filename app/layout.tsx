@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Active4th — Active Force Ecosystem',
     description:
-      'International educational and research ecosystem and four cooperation projects: WTiM, AI-VP-Chem, EcoSolver, SuperMAN.',
+      'International educational and research ecosystem and four cooperation projects: WTiM, Virtual Productions (VP), EcoSolver, SuperMAN.',
     type: 'website',
   },
   twitter: {

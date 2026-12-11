@@ -67,9 +67,9 @@ const UI_DICTIONARY: Record<string, UiLabels> = {
       totalScienceVideoCta: 'Відео Total Science',
       presentationCta: 'Презентація (PDF · EN, 15 слайдів)',
       quickStats: [
-        { value: '4', label: 'Проєкти екосистеми', note: 'WTiM · AI-VP-Chem · EcoSolver · SuperMAN' },
+        { value: '4', label: 'Проєкти екосистеми', note: 'WTiM · VP · EcoSolver · SuperMAN' },
         { value: '60 / 120', label: 'Кредити ECTS', note: 'Ядро KA220-HED / подвійний диплом' },
-        { value: '€400k', label: 'Грантовий обсяг', note: '36 місяців · AI-VP-Chem та EcoSolver' },
+        { value: '€400k', label: 'Грантовий обсяг', note: '36 місяців · Virtual Productions та EcoSolver' },
         { value: '20+', label: 'Мов дистрибуції', note: 'Автоматичний AI-дубляж на YouTube' },
       ],
     },
@@ -95,7 +95,7 @@ const UI_DICTIONARY: Record<string, UiLabels> = {
       guideItems: [
         { label: 'Ліворуч · Педагогіка та ШІ', text: 'Безперервний дослідницький трек RBE (Школа → Університет → Дослідження → PhD), методологія SDD (створення симуляторів без програмістів) та багатомовний стек ШІ (20+ мов).' },
         { label: 'Знизу · Дорожня карта', text: 'Етап 1 (Аудит та прототипування) → Етап 2 (Мережа Total Science та монографії) → Етап 3 (Подвійні дипломи, підручники нового покоління та працевлаштування в індустрії).' },
-        { label: 'Праворуч · 4 проєкти', text: 'WTiM (водопідготовка), AI-VP-Chem (цифрові двійники, SCADA та кібербезпека), EcoSolver (міська екологія й енергетика) та SuperMAN (універсальний RBE-конвеєр для 8 галузей).' },
+        { label: 'Праворуч · 4 проєкти', text: 'WTiM (водопідготовка), Virtual Productions (VP — цифрові двійники, SCADA та кібербезпека), EcoSolver (міська екологія й енергетика) та SuperMAN (універсальний RBE-конвеєр для 8 галузей).' },
       ],
       jumpLabel: 'Швидкий перехід до профілю:',
     },
@@ -127,9 +127,9 @@ const UI_DICTIONARY: Record<string, UiLabels> = {
       totalScienceVideoCta: 'Total Science Video',
       presentationCta: 'Presentation Deck (PDF, 15 slides)',
       quickStats: [
-        { value: '4', label: 'Ecosystem Projects', note: 'WTiM · AI-VP-Chem · EcoSolver · SuperMAN' },
+        { value: '4', label: 'Ecosystem Projects', note: 'WTiM · VP · EcoSolver · SuperMAN' },
         { value: '60 / 120', label: 'ECTS Architecture', note: 'KA220-HED core / double degree' },
-        { value: '€400k', label: 'Grant Scope', note: '36 months · AI-VP-Chem & EcoSolver' },
+        { value: '€400k', label: 'Grant Scope', note: '36 months · Virtual Productions & EcoSolver' },
         { value: '20+', label: 'Languages', note: 'Automatic YouTube AI dubbing' },
       ],
     },
@@ -155,7 +155,7 @@ const UI_DICTIONARY: Record<string, UiLabels> = {
       guideItems: [
         { label: 'Left · Pedagogy & AI', text: 'Research-Based Education Core (School → University → Research → PhD), Specification-Driven Development for non-programmers, and the 20+ language AI delivery stack.' },
         { label: 'Bottom · Roadmap', text: 'Stage 1 (Audit & Prototyping) → Stage 2 (Total Science Network & Monographs) → Stage 3 (Double Degrees, Next-Gen Textbooks & Industry Hiring).' },
-        { label: 'Right · 4 Flagship Projects', text: 'WTiM (Water Treatment), AI-VP-Chem (Virtual Productions & SCADA), EcoSolver (Urban Ecology & Energy), and SuperMAN (Universal RBE Pipeline for 8 sectors).' },
+        { label: 'Right · 4 Flagship Projects', text: 'WTiM (Water Treatment), Virtual Productions (VP — digital twins & SCADA), EcoSolver (Urban Ecology & Energy), and SuperMAN (Universal RBE Pipeline for 8 sectors).' },
       ],
       jumpLabel: 'Jump to project profile:',
     },
@@ -187,9 +187,9 @@ const UI_DICTIONARY: Record<string, UiLabels> = {
       totalScienceVideoCta: 'Wideo Total Science',
       presentationCta: 'Prezentacja (PDF · EN, 15 slajdów)',
       quickStats: [
-        { value: '4', label: 'Projekty ekosystemu', note: 'WTiM · AI-VP-Chem · EcoSolver · SuperMAN' },
+        { value: '4', label: 'Projekty ekosystemu', note: 'WTiM · VP · EcoSolver · SuperMAN' },
         { value: '60 / 120', label: 'Punkty ECTS', note: 'Rdzeń KA220-HED / podwójny dyplom' },
-        { value: '€400k', label: 'Budżet grantowy', note: '36 miesięcy · AI-VP-Chem i EcoSolver' },
+        { value: '€400k', label: 'Budżet grantowy', note: '36 miesięcy · Virtual Productions i EcoSolver' },
         { value: '20+', label: 'Języków', note: 'Automatyczny dubbing AI na YouTube' },
       ],
     },
@@ -215,7 +215,7 @@ const UI_DICTIONARY: Record<string, UiLabels> = {
       guideItems: [
         { label: 'Po lewej · Pedagogika i AI', text: 'Ciągła ścieżka badawcza RBE (Szkoła → Uczelnia → Badania → PhD), metodyka SDD dla nieprogramistów oraz wielojęzyczny stos AI (20+ języków).' },
         { label: 'Na dole · Mapa drogowa', text: 'Etap 1 (Audyt i prototypowanie) → Etap 2 (Sieć Total Science i monografie) → Etap 3 (Podwójne dyplomy, podręczniki nowej generacji i partnerstwo z przemysłem).' },
-        { label: 'Po prawej · 4 projekty', text: 'WTiM (uzdatnianie wody), AI-VP-Chem (cyfrowe bliźniaki, SCADA i cyberbezpieczeństwo), EcoSolver (ekologia miejska i energetyka) oraz SuperMAN (uniwersalny potok dla 8 branż).' },
+        { label: 'Po prawej · 4 projekty', text: 'WTiM (uzdatnianie wody), Virtual Productions (VP — cyfrowe bliźniaki, SCADA i cyberbezpieczeństwo), EcoSolver (ekologia miejska i energetyka) oraz SuperMAN (uniwersalny potok dla 8 branż).' },
       ],
       jumpLabel: 'Przejdź do profilu projektu:',
     },
@@ -247,9 +247,9 @@ const UI_DICTIONARY: Record<string, UiLabels> = {
       totalScienceVideoCta: 'Video Total Science',
       presentationCta: 'Prezento (PDF · EN, 15 lumbildoj)',
       quickStats: [
-        { value: '4', label: 'Projektoj', note: 'WTiM · AI-VP-Chem · EcoSolver · SuperMAN' },
+        { value: '4', label: 'Projektoj', note: 'WTiM · VP · EcoSolver · SuperMAN' },
         { value: '60 / 120', label: 'ECTS-kreditoj', note: 'Kerno KA220-HED / duobla diplomo' },
-        { value: '€400k', label: 'Subvencia buĝeto', note: '36 monatoj · AI-VP-Chem kaj EcoSolver' },
+        { value: '€400k', label: 'Subvencia buĝeto', note: '36 monatoj · Virtual Productions kaj EcoSolver' },
         { value: '20+', label: 'Lingvoj', note: 'Aŭtomata AI-dublado ĉe YouTube' },
       ],
     },
@@ -275,7 +275,7 @@ const UI_DICTIONARY: Record<string, UiLabels> = {
       guideItems: [
         { label: 'Maldekstre · Pedagogio kaj AI', text: 'Daŭra esplorvojo RBE (Lernejo → Universitato → Esploro → PhD), metodologio SDD por neprogramistoj kaj plurlingva AI-stako (20+ lingvoj).' },
         { label: 'Sube · Vojmapo', text: 'Etapo 1 (Aŭdito kaj prototipado) → Etapo 2 (Reto Total Science kaj monografioj) → Etapo 3 (Duoblaj diplomoj, lernolibroj de nova generacio kaj industrio).' },
-        { label: 'Dekstre · 4 projektoj', text: 'WTiM (akvopreparado), AI-VP-Chem (ciferecaj ĝemeloj, SCADA kaj kibersekureco), EcoSolver (urba ekologio kaj energetiko) kaj SuperMAN (universala RBE por 8 branĉoj).' },
+        { label: 'Dekstre · 4 projektoj', text: 'WTiM (akvopreparado), Virtual Productions (VP — ciferecaj ĝemeloj, SCADA kaj kibersekureco), EcoSolver (urba ekologio kaj energetiko) kaj SuperMAN (universala RBE por 8 branĉoj).' },
       ],
       jumpLabel: 'Salti al projekta profilo:',
     },
